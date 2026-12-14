@@ -5,7 +5,7 @@
 
 - 빌드 없이 정적 파일만으로 동작합니다. `index.html`을 열거나 아무 정적 호스팅(Netlify, Vercel, GitHub Pages)에 이 폴더를 올리면 됩니다.
 - 진도와 별은 브라우저 `localStorage`에 저장됩니다.
-- 주소 뒤에 `#korea/3/quiz`, `#world/2/try`처럼 붙이면 해당 단원·단계로 바로 열립니다.
+- 주소 뒤에 `#korea-3-quiz`, `#world-2-try`처럼 붙이면 해당 단원·단계로 바로 열립니다.
 
 ## 파일
 

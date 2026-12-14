@@ -386,7 +386,7 @@
     drawProvNames(S.unit.id === 'k2');
     setTab(tab || 'concept');
   }
-  function setHash() { history.replaceState(null, '', `#${S.track.key}/${S.ui + 1}/${S.tab}`); }
+  function setHash() { history.replaceState(null, '', `#${S.track.key}-${S.ui + 1}-${S.tab}`); }
 
   function setTab(tab) {
     stopPlay();
@@ -616,7 +616,7 @@
       <ul class="sum">${u.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
       <div class="mt2"><h3 class="sub">이 단원의 지도 낱말 (누르면 설명)</h3><div class="chips">${items.map(it => `<button class="chip" data-id="${it.id}">${esc(it.name)}</button>`).join('')}</div><div id="info" class="mt"></div></div>
       <div class="row mt2">
-        <button class="btn" data-act="print">인쇄하기</button><span style="flex:1"></span>
+        ${window.self === window.top ? '<button class="btn" data-act="print">인쇄하기</button>' : ''}<span style="flex:1"></span>
         ${next ? `<button class="btn pri" data-act="next">다음 단원: ${esc(next.t)} →</button>` : '<button class="btn pri" data-act="home">다른 과목 하기</button>'}
       </div></div>`;
     bindHead();
@@ -626,7 +626,7 @@
       drawItems([it], { legend: false, grid: !!u.grid }); focusItem(it);
     }));
     const b = a => panel.querySelector(`[data-act="${a}"]`);
-    b('print').onclick = () => window.print();
+    if (b('print')) b('print').onclick = () => window.print();
     if (b('next')) b('next').onclick = () => openUnit(S.ui + 1, 'concept');
     if (b('home')) b('home').onclick = showChoose;
   }
@@ -703,7 +703,7 @@
 
   /* ── 시작 ── */
   thumb('#thumbK', 'korea'); thumb('#thumbW', 'world');
-  const m = location.hash.match(/^#(korea|world)(?:\/(\d+))?(?:\/(concept|try|quiz|sum|toc))?/);
+  const m = location.hash.match(/^#(korea|world)(?:[-/](\d+))?(?:[-/](concept|try|quiz|sum|toc))?/);
   if (m) {
     requestAnimationFrame(() => openTrack(m[1], (+m[2] || 1) - 1, m[3] || 'concept'));
   } else {
