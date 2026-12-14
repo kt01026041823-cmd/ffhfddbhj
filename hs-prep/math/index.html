@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>수학 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 공통수학1·2 학습 앱. 칠판 그림이 그려지며 설명을 읽어 주는 영상, 슬라이더와 끌기로 직접 해 보는 실험과 미션, 풀 때마다 숫자가 바뀌는 문제, 한 장 정리로 공부한다. 다항식, 방정식과 부등식, 경우의 수, 행렬, 도형의 방정식, 집합과 명제, 함수 단원.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/course.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">수학 교실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="units1.js"></script>
+<script src="units2.js"></script>
+<script>
+Course.start({
+  key: 'math', title: '수학', sub: '공통수학1 · 공통수학2', color: '#2457C5', letter: '∑',
+  chooseLead: '2022 개정 교육과정 고1 공통수학이에요. 영상으로 이해하고, 직접 움직여 보고, 새 문제로 연습해요.',
+  tracks: [
+    { key: 'm1', title: '공통수학1', sub: '다항식 · 방정식과 부등식 · 경우의 수 · 행렬', pic: '$x^2+5x+6=(x+2)(x+3)$', units: window.MATH1 },
+    { key: 'm2', title: '공통수학2', sub: '도형의 방정식 · 집합과 명제 · 함수와 그래프', pic: '$(x-a)^2+(y-b)^2=r^2$', units: window.MATH2 }
+  ]
+});
+</script>
+</body>
+</html>
