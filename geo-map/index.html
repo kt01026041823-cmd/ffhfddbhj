@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>지리 지도 교실 · 우리나라 · 세계</title>
+<meta name="description" content="지도를 직접 눌러 보며 배우는 우리나라 지리와 세계 지리">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 레이아웃: 위 띠(제목) + 왼쪽 큰 지도 + 오른쪽 학습 노트(개념 → 해보기 → 문제 → 정리) */
+:root{
+  --sea:#7FB6DB; --sea-deep:#4F8FC0; --grat:rgba(255,255,255,.28); --land:#EFE7C8; --land-dim:#DCD6BE; --border:#ffffff; --ctx-border:rgba(120,110,80,.35);
+  --ink:#17222B; --muted:#58676F; --faint:#8C9AA2; --line:#DCE3E6; --surface:#FFFFFF; --sunk:#F2F5F6;
+  --chrome:#123049; --chrome-fg:#F0F5F8; --chrome-mute:#9FB7C6;
+  --accent:#2457C5; --accent-soft:#E3EAFB; --on-accent:#fff; --gold:#D9961A; --gold-soft:#FCF1D9;
+  --ok:#168457; --ok-soft:#DBF2E5; --bad:#C6372C; --bad-soft:#FBE3DF;
+  --halo:#FBF8EE; --plate:rgba(255,255,255,.88); --cap-bg:rgba(12,24,34,.86); --cap-fg:#F3F7F9;
+  --mtn:#8A5A2B; --river:#1F6FB8; --coast:#E07A1F;
+  --f-disp:"Gowun Batang","AppleMyungjo","Noto Serif KR",serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sea:#173F5F; --sea-deep:#0C2a42; --grat:rgba(255,255,255,.10); --land:#4C5339; --land-dim:#3C4232; --border:rgba(255,255,255,.55); --ctx-border:rgba(255,255,255,.18);
+  --ink:#E6ECEF; --muted:#9DADB6; --faint:#71838D; --line:#2A3943; --surface:#14202A; --sunk:#1A2832;
+  --chrome:#09151E; --chrome-fg:#E6EEF2; --chrome-mute:#7F96A5;
+  --accent:#86A6FF; --accent-soft:#1F2C4E; --on-accent:#0B1830; --gold:#EAB54B; --gold-soft:#3A2E14;
+  --ok:#4CC58C; --ok-soft:#163528; --bad:#FF7B6E; --bad-soft:#40201C;
+  --halo:#1F2B33; --plate:rgba(20,32,42,.88); --mtn:#D9A46A; --river:#6CB6F0; --coast:#F2A050; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sea:#173F5F; --sea-deep:#0C2a42; --grat:rgba(255,255,255,.10); --land:#4C5339; --land-dim:#3C4232; --border:rgba(255,255,255,.55); --ctx-border:rgba(255,255,255,.18);
+  --ink:#E6ECEF; --muted:#9DADB6; --faint:#71838D; --line:#2A3943; --surface:#14202A; --sunk:#1A2832;
+  --chrome:#09151E; --chrome-fg:#E6EEF2; --chrome-mute:#7F96A5;
+  --accent:#86A6FF; --accent-soft:#1F2C4E; --on-accent:#0B1830; --gold:#EAB54B; --gold-soft:#3A2E14;
+  --ok:#4CC58C; --ok-soft:#163528; --bad:#FF7B6E; --bad-soft:#40201C;
+  --halo:#1F2B33; --plate:rgba(20,32,42,.88); --mtn:#D9A46A; --river:#6CB6F0; --coast:#F2A050; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--sunk);color:var(--ink);font:15.5px/1.65 var(--f-body);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 위 띠 */
+.app{height:100%;display:grid;grid-template-rows:auto 1fr}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:var(--chrome);color:var(--chrome-fg)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;padding:0;text-align:left}
+.brand svg{flex:none}
+.brand b{font:700 19px/1.2 var(--f-disp);letter-spacing:-.02em;white-space:nowrap}
+.brand small{display:block;color:var(--chrome-mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.tbtn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--chrome-fg);border-radius:999px;padding:6px 14px;font-size:13.5px;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.14)}
+.tbtn.icon{padding:6px 9px;line-height:0}
+
+/* 무대 */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:0}
+.mapwrap{position:relative;min-height:0;overflow:hidden;background:radial-gradient(120% 90% at 40% 35%,var(--sea),var(--sea-deep))}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.mapwrap.picking #map{cursor:crosshair}
+.land{fill:var(--land);stroke:var(--border);stroke-width:.8;vector-effect:non-scaling-stroke}
+.land.ctx{fill:var(--land-dim);stroke:var(--ctx-border);stroke-width:.6}
+.mapwrap.picking .land:hover{fill:color-mix(in srgb,var(--land) 78%,var(--accent))}
+.grat{fill:none;stroke:var(--grat);stroke-width:.7;vector-effect:non-scaling-stroke}
+.grat.on{stroke:rgba(255,255,255,.55);stroke-dasharray:3 3}
+:root[data-theme="dark"] .grat.on{stroke:rgba(255,255,255,.3)}
+.sphere{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;vector-effect:non-scaling-stroke}
+.hl{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none;fill-opacity:.82;transition:fill-opacity .3s}
+.hl.found{fill:var(--ok)!important}
+.hl.hint{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{fill-opacity:.35}}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.ln.mtn{stroke:var(--mtn);stroke-width:7;stroke-opacity:.85}
+.ln.mtn+.ln-in{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:2 6}
+.ln.river{stroke:var(--river);stroke-width:4.5}
+.ln.coast{stroke:var(--coast);stroke-width:7;stroke-opacity:.8}
+.ln.wind{stroke-width:6;stroke-dasharray:12 7;animation:flow 1.2s linear infinite}
+.ln.wind.cold{stroke:#2F7DE1}.ln.wind.warm{stroke:#E5462F}
+@keyframes flow{to{stroke-dashoffset:-19}}
+.ln.ref{stroke:#F5C443;stroke-width:2.4;stroke-dasharray:7 5}
+.ln.ref.eq{stroke:#EF4A3C;stroke-width:3;stroke-dasharray:none}
+.ln.ref.thin{stroke-width:1.8}
+.ln.belt{stroke:#8E4BD6;stroke-width:9;stroke-opacity:.35}
+.ln.found{stroke:var(--ok)!important}
+.ln.hint{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{stroke-opacity:.25}}
+.mk circle.dot{fill:var(--gold);stroke:#fff;stroke-width:2}
+.mk.found circle.dot{fill:var(--ok)}
+.mk path.tri{fill:var(--mtn);stroke:#fff;stroke-width:1.6}
+.mk.hint circle.ring{animation:ring 1.1s ease-out infinite;fill:none;stroke:var(--gold);stroke-width:3}
+@keyframes ring{from{r:6;opacity:1}to{r:26;opacity:0}}
+.mk path.arr{fill:currentColor;stroke:none}
+.lab{font:600 13px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:3.4px;stroke-linejoin:round;pointer-events:none;letter-spacing:-.02em}
+.lab.big{font:700 15.5px var(--f-disp)}
+.lab.sea{font:italic 600 14px var(--f-disp);fill:#fff;stroke:rgba(20,60,100,.55);stroke-width:3px;letter-spacing:.08em}
+.lab.grid{font:500 11px var(--f-body);fill:#fff;stroke:rgba(20,60,100,.5);stroke-width:2.6px}
+.lab.prov{font:500 11.5px var(--f-body);fill:var(--muted)}
+.xh{stroke:#fff;stroke-width:2;fill:none}
+.xh.ok{stroke:var(--ok)}.xh.bad{stroke:var(--bad)}
+
+/* 지도 위 조각들 */
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--plate);backdrop-filter:blur(6px);font-size:20px;line-height:1;display:grid;place-items:center}
+.mapctl svg{width:17px;height:17px}
+.toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);opacity:0;transition:.25s;pointer-events:none;background:var(--cap-bg);color:var(--cap-fg);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14.5px;max-width:calc(100% - 120px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:var(--ok)}.toast.bad{background:var(--bad)}
+.caption{position:absolute;left:14px;right:64px;bottom:14px;background:var(--cap-bg);color:var(--cap-fg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55;opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none}
+.caption.on{opacity:1;transform:none}
+.coordbox{position:absolute;left:12px;top:12px;background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font:600 13px var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 80px);pointer-events:none}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:var(--plate);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 6px;font-size:12.5px;font-weight:600}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.caption.on~.legend{display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 16px var(--f-disp)}
+
+/* 오른쪽 학습 노트 */
+.panel{background:var(--surface);border-left:1px solid var(--line);overflow:auto;min-height:0;display:flex;flex-direction:column}
+.uhead{padding:18px 20px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.crumb button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.uhead h1{margin:6px 0 2px;font:700 22px/1.3 var(--f-disp);letter-spacing:-.03em}
+.uhead p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;background:var(--sunk);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none;border-radius:9px;padding:7px 4px;font-weight:600;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs button .ck{width:15px;height:15px;border-radius:50%;background:var(--ok);color:#fff;font-size:10px;line-height:15px;text-align:center}
+.body{padding:18px 20px 28px;flex:1}
+.card{background:var(--sunk);border-radius:var(--r);padding:16px 18px}
+.say{font-size:17px;line-height:1.75}
+.say b{color:var(--accent)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 16px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ghost{background:none}
+.btn:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--accent);width:22px;border-radius:5px}
+.mt{margin-top:14px}.mt2{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600}
+.chip.done{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.now{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.ask{font:700 19px/1.5 var(--f-disp);letter-spacing:-.02em}
+.ask em{font-style:normal;color:var(--accent);background:var(--accent-soft);padding:0 3px;border-radius:6px;margin-right:1px}
+.note{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)}
+.note b{display:block;margin-bottom:2px}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;font-weight:500;font-size:15.5px;display:flex;gap:10px;align-items:center}
+.choices button:hover:not(:disabled){border-color:var(--accent)}
+.choices button i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.choices button.right{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.choices button:disabled{cursor:default}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.score{text-align:center;padding:10px 0}
+.score .big{font:700 44px/1 var(--f-disp)}
+.stars{font-size:30px;letter-spacing:4px;color:var(--gold)}
+.stars .off{color:var(--line)}
+.sum{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sum li{background:var(--sunk);border-radius:12px;padding:10px 14px 10px 38px;position:relative;font-size:15px}
+.sum li::before{content:counter(s);counter-increment:s;position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.sum{counter-reset:s}
+h3.sub{font:700 15px var(--f-body);margin:0 0 8px;color:var(--muted)}
+
+/* 목차 */
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toc button{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center}
+.toc button:hover{border-color:var(--accent)}
+.toc button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.toc .n{width:30px;height:30px;border-radius:9px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px}
+.toc b{display:block;font-size:15px}
+.toc small{color:var(--muted);font-size:12.5px}
+.toc .st{font-size:13px;color:var(--gold);letter-spacing:1px}
+.toc .st .off{color:var(--line)}
+
+/* 과목 고르기 */
+.choose{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,var(--chrome),#1d4a6e);color:#fff;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.choose .in{max-width:880px;width:100%}
+.choose h2{font:700 clamp(28px,5vw,44px)/1.2 var(--f-disp);margin:0 0 6px;letter-spacing:-.03em}
+.choose p.lead{margin:0 0 26px;color:#C4D6E2;font-size:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cc{position:relative;border:0;border-radius:20px;padding:0;overflow:hidden;text-align:left;background:#0E2436;color:#fff;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);transition:transform .2s}
+.cc:hover{transform:translateY(-3px)}
+.cc svg{display:block;width:100%;height:190px;background:radial-gradient(120% 100% at 40% 30%,#7FB6DB,#3F7FB1)}
+.cc .tx{padding:16px 18px 18px}
+.cc b{font:700 24px var(--f-disp);display:block}
+.cc small{color:#AFC6D5;font-size:14px}
+.cc .go{display:inline-block;margin-top:10px;background:#fff;color:#123049;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.cc .prog{float:right;margin-top:14px;color:#F5C443;font-weight:700;font-size:14px}
+.how{margin-top:22px;color:#C4D6E2;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.how span::before{content:"●";color:#F5C443;margin-right:6px;font-size:10px;vertical-align:2px}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;grid-template-rows:46vh 1fr}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .uhead{position:static;padding:14px 16px 10px}
+  .uhead h1{font-size:19px}
+  .body{padding:14px 16px 24px}
+  .brand small{display:none}
+  .say{font-size:16px}
+  .caption{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="brand" id="home" aria-label="처음 화면으로">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#7FB6DB"/><path d="M9 9c3-2 6 0 7 2s4 1 5 3-1 4-3 5-2 4-5 4-3-3-5-4-3-4-2-6 1-3 3-4z" fill="#EFE7C8"/><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M2 16h28M16 2c-5 4-5 24 0 28M16 2c5 4 5 24 0 28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg>
+      <span><b>지리 지도 교실</b><small id="trackname">지도를 눌러 보며 배우는 지리</small></span>
+    </button>
+    <span class="sp"></span>
+    <button class="tbtn" id="switch">과목 바꾸기</button>
+    <button class="tbtn icon" id="theme" aria-label="밝게·어둡게"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.7 1.7M14.3 14.3 16 16M4 16l1.7-1.7M14.3 5.7 16 4"/></svg></button>
+  </header>
+  <main class="stage">
+    <section class="mapwrap" id="mapwrap" aria-label="지도">
+      <svg id="map" role="img" aria-label="지리 지도"></svg>
+      <div class="loading" id="loading">지도를 펼치는 중…</div>
+      <div class="coordbox" id="coordbox" hidden></div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+      <div class="legend" id="legend"></div>
+      <div class="mapctl">
+        <button id="zin" aria-label="크게 보기">+</button>
+        <button id="zout" aria-label="작게 보기">−</button>
+        <button id="zfit" aria-label="처음 크기로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+        <button id="zsnd" aria-label="효과음 끄기" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path class="w" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/></svg></button>
+      </div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </main>
+</div>
+
+<div class="choose" id="choose" hidden>
+  <div class="in">
+    <h2>무엇을 공부할까?</h2>
+    <p class="lead">지도를 직접 눌러 보며 땅과 바다, 나라와 기후를 배워요.</p>
+    <div class="cgrid">
+      <button class="cc" data-track="korea">
+        <svg viewBox="0 0 300 190" aria-hidden="true" id="thumbK"></svg>
+        <div class="tx"><span class="prog" data-prog="korea"></span><b>우리나라 지리</b><small>위치와 영역 · 시·도 · 산과 강 · 해안 · 기후 · 도시와 산업</small><br><span class="go">시작 →</span></div>
+      </button>
+      <button class="cc" data-track="world">
+        <svg viewBox="0 0 300 190" aria-hidden="true" id="thumbW"></svg>
+        <div class="tx"><span class="prog" data-prog="world"></span><b>세계 지리</b><small>대륙과 대양 · 위도와 경도 · 대륙별 나라 · 산맥과 강 · 기후</small><br><span class="go">시작 →</span></div>
+      </button>
+    </div>
+    <div class="how"><span>개념 — 지도 장면으로 설명 듣기</span><span>해보기 — 지도에서 직접 찾기</span><span>문제 — 풀고 별 모으기</span><span>정리 — 한 장으로 복습</span></div>
+  </div>
+</div>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="data/world.js"></script>
+<script src="data/korea.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
