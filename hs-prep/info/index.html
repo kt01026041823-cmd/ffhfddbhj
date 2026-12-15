@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 정보 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 정보 실험실. 2진수 점 카드, RGB 색 섞기와 이미지 용량, 카이사르 암호, 정렬 알고리즘 시각화, 이진 탐색 업다운 게임, 로봇 블록 코딩. 칠판 영상, 직접 해보기, 문제 풀기, 용어 단어장.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">정보 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'info', name: '고등 정보 실험실', brand: '#2563C9',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="monospace">01</text></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <rect x="40" y="50" width="230" height="160" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="6"/>
+    <text x="70" y="110" font-size="30" font-weight="800" fill="#2563C9" font-family="monospace">01101</text><text x="70" y="160" font-size="22" fill="#E5462F" font-family="monospace">for i in…</text>
+    <rect x="110" y="214" width="90" height="16" rx="6" fill="var(--line)"/>
+    <rect x="300" y="190" width="24" height="70" rx="5" fill="#FFC61A"/><rect x="330" y="150" width="24" height="110" rx="5" fill="#2F7BFF"/><rect x="360" y="110" width="24" height="150" rx="5" fill="#1F8A70"/>
+    <circle cx="350" cy="70" r="26" fill="#2563C9"/><path d="M350 54l9 16h-18z" fill="#fff"/></svg>`,
+  hero: { kick: '정보 · 자료와 정보 · 알고리즘과 프로그래밍', title: '뒤집고 섞고 실행하며<br>배우는 정보', lead: '2진수 카드 · RGB 색 섞기 · 암호 바퀴 · 정렬 시각화 · 업다운 탐색 · 로봇 코딩', ph: '교구 찾기 · 예: 2진수, 정렬, 암호' },
+  tracks: [
+    { key: 'n1', title: '자료와 정보', short: '자료', c: 't2', sub: '2진수 · 색과 이미지 · 암호', units: window.INF1 },
+    { key: 'n2', title: '알고리즘과 프로그래밍', short: '알고리즘', c: 't4', sub: '정렬 · 탐색 · 순차와 반복', units: window.INF2 }
+  ],
+  popular: ['in-5', 'in-1', 'in-4', 'in-3', 'in-6', 'in-2'],
+  icons: {
+    bits: '<rect x="6" y="22" width="20" height="36" rx="4" fill="currentColor" fill-opacity=".3"/><rect x="30" y="22" width="20" height="36" rx="4"/><rect x="54" y="22" width="20" height="36" rx="4" fill="currentColor" fill-opacity=".3"/>',
+    rgb: '<circle cx="30" cy="32" r="16" fill="currentColor" fill-opacity=".2"/><circle cx="50" cy="32" r="16" fill="currentColor" fill-opacity=".2"/><circle cx="40" cy="50" r="16" fill="currentColor" fill-opacity=".2"/>',
+    lock: '<rect x="18" y="36" width="44" height="34" rx="6" fill="currentColor" fill-opacity=".2"/><path d="M28 36V26a12 12 0 0 1 24 0v10"/><circle cx="40" cy="52" r="4" fill="currentColor"/>',
+    sort: '<path d="M14 66V52M28 66V42M42 66V32M56 66V22" stroke-width="9" stroke-linecap="round"/>',
+    search: '<circle cx="34" cy="34" r="18" fill="currentColor" fill-opacity=".15"/><path d="M47 47l18 18" stroke-width="7"/>',
+    bot: '<rect x="18" y="24" width="44" height="36" rx="8" fill="currentColor" fill-opacity=".15"/><circle cx="31" cy="40" r="4" fill="currentColor"/><circle cx="49" cy="40" r="4" fill="currentColor"/><path d="M40 24V12M28 70h24"/>'
+  }
+});
+</script>
+</body>
+</html>

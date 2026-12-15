@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 과학탐구실험 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 과학탐구실험 실험실. 변인 통제 진자 실험, 측정과 오차 눈금 읽기, 파스퇴르 백조목 플라스크, 종이 헬리콥터 낙하 실험, 자주색 양배추 지시약과 중화 반응. 칠판 영상, 직접 해보기, 문제 풀기, 용어 단어장.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">과학탐구실험 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'sciexp', name: '고등 과학탐구실험', brand: '#C27A0E',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <path d="M90 60h60M100 60v80l-50 110a16 16 0 0 0 15 22h110a16 16 0 0 0 15-22l-50-110V60" fill="#9a4ab0" fill-opacity=".35" stroke="var(--line)" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="250" y="40" width="18" height="10" rx="4" fill="var(--line)"/><line x1="259" y1="50" x2="320" y2="200" stroke="var(--line)" stroke-width="4"/><circle cx="320" cy="210" r="24" fill="#FFC61A"/>
+    <path d="M340 260l30-20 30 20" fill="none" stroke="#E5462F" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="210" r="7" fill="#2fa860"/><circle cx="130" cy="236" r="5" fill="#2fa860"/></svg>`,
+  hero: { kick: '과학탐구실험 · 탐구의 기초 · 생활 속 탐구', title: '직접 재고 바꿔 보는<br>과학 탐구', lead: '진자 실험대 · 눈금 읽기 챌린지 · 백조목 플라스크 · 종이 헬리콥터 · 양배추 지시약', ph: '교구 찾기 · 예: 변인 통제, 지시약, 오차' },
+  tracks: [
+    { key: 'x1', title: '탐구의 기초', short: '기초', c: 't2', sub: '변인 통제 · 측정과 오차 · 과학사 속 탐구', units: window.EXP1 },
+    { key: 'x2', title: '생활 속 탐구', short: '생활', c: 't3', sub: '종이 헬리콥터 · 양배추 지시약', units: window.EXP2 }
+  ],
+  popular: ['ex-5', 'ex-1', 'ex-4', 'ex-3', 'ex-2'],
+  icons: {
+    pend: '<path d="M14 12h52"/><path d="M40 12L56 56"/><circle cx="58" cy="60" r="9" fill="currentColor"/><path d="M40 12v44" stroke-dasharray="4 5" stroke-opacity=".5"/>',
+    ruler: '<rect x="8" y="30" width="64" height="24" rx="4" fill="currentColor" fill-opacity=".15"/><path d="M18 30v10M28 30v6M38 30v10M48 30v6M58 30v10"/>',
+    flask: '<circle cx="30" cy="54" r="18" fill="currentColor" fill-opacity=".2"/><path d="M26 36C24 10 50 8 50 28S66 40 70 18"/>',
+    heli: '<path d="M40 40v28M40 40L12 30M40 40L68 30"/><path d="M10 22a30 10 0 0 0 60 0" stroke-dasharray="4 5" stroke-opacity=".5"/>',
+    tube: '<path d="M22 10v52a7 7 0 0 0 14 0V10" fill="currentColor" fill-opacity=".25"/><path d="M46 10v52a7 7 0 0 0 14 0V10"/><path d="M14 10h54"/>'
+  }
+});
+</script>
+</body>
+</html>

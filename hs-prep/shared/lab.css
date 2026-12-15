@@ -76,7 +76,7 @@ h2.sec a{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted);text
 .band small{color:var(--muted);font-size:15px}
 .band .go{margin-left:auto;font-weight:700;white-space:nowrap}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
-.cat{border-radius:24px;padding:22px 24px;text-decoration:none;display:block;background:var(--soft);transition:transform .15s}
+.cat{border-radius:24px;padding:22px 24px;text-decoration:none;display:block;background:var(--sunk);transition:transform .15s}
 .cat:hover{transform:translateY(-2px)}
 .cat .n{font-weight:800;font-size:14px;color:var(--c)}
 .cat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;margin:4px 0 4px}
@@ -107,7 +107,7 @@ h2.sec a{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted);text
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .tc{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;border:1px solid transparent;transition:transform .15s}
 .tc:hover{transform:translateY(-2px);border-color:var(--line)}
-.tc .ic{height:106px;display:grid;place-items:center;background:var(--soft);color:var(--c)}
+.tc .ic{height:106px;display:grid;place-items:center;background:var(--sunk);color:var(--c)}
 .tc .ic svg{width:76px;height:76px}
 .tc .tx{padding:14px 16px 18px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
@@ -174,7 +174,7 @@ h4.h{margin:4px 0 -4px;font-size:14px;font-weight:800;color:var(--muted)}
 .parts{border-top:1px solid var(--line);padding:8px 14px 16px}
 .part{border-radius:16px}
 .part>button{width:100%;border:0;background:none;display:flex;align-items:center;gap:12px;padding:12px 10px;text-align:left}
-.part .rn{min-width:34px;height:30px;border-radius:9px;background:var(--soft);color:var(--c);display:grid;place-items:center;font-weight:900;font-size:14px;padding:0 6px}
+.part .rn{min-width:34px;height:30px;border-radius:9px;background:var(--sunk);color:var(--c);display:grid;place-items:center;font-weight:900;font-size:14px;padding:0 6px}
 .part b{font-size:16px;font-weight:800}
 .part .cnt{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
 .subs{list-style:none;margin:0 0 6px;padding:0 6px 0 56px;display:grid;gap:6px}
@@ -187,7 +187,7 @@ h4.h{margin:4px 0 -4px;font-size:14px;font-weight:800;color:var(--muted)}
 
 /* ── 단원 노트 ── */
 .uh{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.uh .code{display:inline-block;border-radius:999px;background:var(--soft);color:var(--c);font-weight:800;font-size:13px;padding:2px 11px;margin-bottom:8px}
+.uh .code{display:inline-block;border-radius:999px;background:var(--sunk);color:var(--c);font-weight:800;font-size:13px;padding:2px 11px;margin-bottom:8px}
 .uh h1{margin:0;font-size:clamp(30px,5vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1.15}
 .uh p{margin:6px 0 0;color:var(--muted);font-size:16px}
 .uh .sp{flex:1}
@@ -321,3 +321,24 @@ details.scr summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:
 .shake{animation:gkshake .35s}
 @keyframes gkshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (max-width:600px){.gk-match{gap:8px}.gk-chip{font-size:14px;padding:8px 10px}}
+.gk-tab{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.gk-tab th,.gk-tab td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center}
+.gk-tab th{color:var(--muted);font-weight:600}
+/* 정보: 2진수 카드 · 색 견본 · 1~100 판 · 입력 */
+.gk-bit{width:86px;height:118px;border-radius:14px;border:2px solid var(--line);background:repeating-linear-gradient(45deg,var(--sunk),var(--sunk) 8px,var(--surface) 8px,var(--surface) 16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;transition:transform .15s}
+.gk-bit:hover{transform:translateY(-2px)}
+.gk-bit.on{background:var(--surface);border-color:var(--brand)}
+.gk-bit span{font-weight:800;font-size:18px}.gk-bit .back{color:var(--muted);font-size:26px}
+.gk-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:66px}
+.gk-dots i{width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.gk-dots.n1 i,.gk-dots.n2 i{width:16px;height:16px}
+.gk-dots.n16{gap:3px}.gk-dots.n16 i{width:8px;height:8px}
+.gk-card.big.ok{background:color-mix(in srgb,var(--ok) 18%,var(--surface))}
+.gk-sw{flex:1;min-width:120px;height:120px;border-radius:16px;border:2px solid var(--line);display:flex;align-items:flex-end;padding:8px}
+.gk-sw span{background:var(--surface);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.gk-input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-transform:uppercase;letter-spacing:1px;box-sizing:border-box}
+.gk-grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.gk-grid100 .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--sunk);font-weight:700;font-size:13px;cursor:pointer;user-select:none}
+.gk-grid100 .cell:hover{background:color-mix(in srgb,var(--brand) 25%,var(--sunk))}
+.gk-grid100 .cell.off{opacity:.18;cursor:default}
+.gk-grid100 .cell.win{background:var(--ok);color:#fff;opacity:1}
