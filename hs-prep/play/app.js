@@ -62,6 +62,7 @@
   }
   const missionDone = () => S.mission[today() + '-' + S.grade];
 
+  const gn = g => (g <= 6 ? '초' + g : '중' + (g - 6));
   /* ── 홈 ── */
   function home() {
     stopSpeech();
@@ -71,15 +72,15 @@
     app.innerHTML = `
       <header class="top"><a class="back" href="../index.html">← 고등 준비 교실</a><span class="sp"></span><span class="chip">⭐ ${totalStars()}</span><span class="chip">🪙 ${S.coins}</span></header>
       <section class="hello">${mascot(done ? 'cheer' : 'happy', 92)}<div><h1>수학 놀이터</h1><p>${done ? '오늘 미션 완료! 자유롭게 놀아도 좋아요 🎉' : '안녕! 나는 몽이야. 오늘도 같이 수학 놀이 해 볼까?'}</p></div></section>
-      <div class="grades">${[1, 2, 3, 4, 5, 6].map(g => `<button data-g="${g}" class="${S.grade === g ? 'on' : ''}">초${g}</button>`).join('')}</div>
+      <div class="grades">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<button data-g="${g}" class="${S.grade === g ? 'on' : ''} ${g > 6 ? 'mid' : ''}">${gn(g)}</button>`).join('')}</div>
       <section class="mission ${done ? 'done' : ''}">
-        <div class="mh"><b>오늘의 미션</b><small>초${S.grade} · 게임 5개 × 3문제</small></div>
+        <div class="mh"><b>오늘의 미션</b><small>${gn(S.grade)} · 게임 5개 × 3문제</small></div>
         <div class="micons">${ms.map(g => `<span title="${g.t}"><i>${g.icon}</i><small>${g.t}</small></span>`).join('')}</div>
         <button class="go big" id="startM">${done ? '한 번 더 하기' : '미션 시작!'}</button>
       </section>
       <section class="week"><b>🔥 연속 ${streak}일</b><div>${week.map(([n, on, t]) => `<span class="${on ? 'on' : ''} ${t ? 't' : ''}"><i>${on ? '✔' : ''}</i>${n}</span>`).join('')}</div></section>
       ${PG.topics.map(([tp, col]) => {
-        const list = GAMES.filter(g => g.topic === tp && g.g[0] <= S.grade).sort((a, b) => inGrade(b) - inGrade(a));
+        const list = GAMES.filter(g => g.topic === tp && g.g[0] <= S.grade).sort((a, b) => inGrade(b) - inGrade(a) || b.g[0] - a.g[0]);
         if (!list.length) return '';
         return `<h2 style="--c:${col}">${tp}</h2><div class="cards">${list.map(g => `<button class="card" data-id="${g.id}" style="--c:${col}"><i>${g.icon}</i><b>${g.t}</b><small>${g.d}</small><span class="meta"><span class="st">${'★'.repeat(S.best[g.id] || 0)}<em>${'★'.repeat(3 - (S.best[g.id] || 0))}</em></span><span>${inGrade(g) ? '' : '복습 · '}Lv.${lvOf(g)}</span></span></button>`).join('')}</div>`;
       }).join('')}
@@ -128,7 +129,7 @@
           later(next, 950);
         } else {
           tries++; res[qi].miss++; sfx.bad(); moodTo('oops'); $st.classList.remove('shake'); void $st.offsetWidth; $st.classList.add('shake');
-          if (tries >= 2) { lock = true; toast('정답은 <b>' + (r.qh || r.fmt ? frHTML(r.show || r.ans) : esc(r.show || r.ans)) + '</b>', 'bad'); later(next, 2200); }
+          if (tries >= 2) { lock = true; toast('정답은 <b>' + (r.fmt ? r.fmt(esc(r.show || r.ans)) : r.qh ? frHTML(r.show || r.ans) : esc(r.show || r.ans)) + '</b>', 'bad'); later(next, 2200); }
           else { toast('다시 한 번 해 볼까? 💪', 'bad'); reset && reset(); }
         }
       };
@@ -166,19 +167,20 @@
   /* 숫자 패드 */
   function pad(el, r, done) {
     const w = div(el, 'pad'), disp = div(w, 'disp'), keys = div(w, 'keys'); let v = '';
-    const upd = () => { disp.innerHTML = (v ? esc(v) : '<span class="ph">?</span>') + (r.unit ? ` <small>${esc(r.unit)}</small>` : ''); };
+    const upd = () => { disp.innerHTML = (v ? esc(v.replace('-', '−')) : '<span class="ph">?</span>') + (r.unit ? ` <small>${esc(r.unit)}</small>` : ''); };
     const press = k => {
       sfx.tap();
       if (k === '⌫') v = v.slice(0, -1);
+      else if (k === '−') v = v[0] === '-' ? v.slice(1) : '-' + v;
       else if (k === '.') { if (!v.includes('.')) v = (v || '0') + '.'; }
-      else if (v.length < 9) v = v === '0' ? k : v + k;
+      else if (v.length < 9) v = v === '0' ? k : v === '-0' ? '-' + k : v + k;
       upd();
     };
-    ['7', '8', '9', '4', '5', '6', '1', '2', '3', r.dec ? '.' : '', '0', '⌫'].forEach(k => { const b = btn(keys, 'k' + (k ? '' : ' empty'), k); if (k) b.onclick = () => press(k); });
+    ['7', '8', '9', '4', '5', '6', '1', '2', '3', r.dec ? '.' : r.neg ? '−' : '', '0', '⌫'].forEach(k => { const b = btn(keys, 'k' + (k ? '' : ' empty'), k); if (k) b.onclick = () => press(k); });
     const ok = btn(w, 'go', '확인');
-    const submit = () => { if (!v || v === '.') return; done(Math.abs(parseFloat(v) - Number(r.ans)) < 1e-6, () => { v = ''; upd(); }); };
+    const submit = () => { if (!v || !isFinite(parseFloat(v))) return; done(Math.abs(parseFloat(v) - Number(r.ans)) < 1e-6, () => { v = ''; upd(); }); };
     ok.onclick = submit;
-    const kd = e => { if (!document.body.contains(w)) return removeEventListener('keydown', kd); if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); else if (e.key === '.' && r.dec) press('.'); else if (e.key === 'Enter') submit(); };
+    const kd = e => { if (!document.body.contains(w)) return removeEventListener('keydown', kd); if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); else if (e.key === '.' && r.dec) press('.'); else if (e.key === '-' && r.neg) press('−'); else if (e.key === 'Enter') submit(); };
     addEventListener('keydown', kd);
     upd();
   }

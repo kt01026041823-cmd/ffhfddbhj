@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>수학 놀이터 · 고등 준비 교실</title>
-<meta name="claude:search" content="초등 수학 게임 앱. 오늘의 미션, 수 세기, 10칸 상자 덧셈, 풍선 뺄셈, 수직선 개구리, 구구단, 시계 맞추기, 돈 내기, 자로 재기, 도형 찾기, 쿠키 나눗셈, 분수 피자, 각도, 큰 수, 소수, 약수, 넓이, 평균, 백분율, 비례식. 별, 코인, 스티커, 레벨.">
+<meta name="claude:search" content="초등·중학 수학 게임 앱(초1~중3). 오늘의 미션, 수 세기, 10칸 상자 덧셈, 풍선 뺄셈, 수직선 개구리, 구구단, 시계 맞추기, 돈 내기, 자로 재기, 도형 찾기, 쿠키 나눗셈, 분수 피자, 각도, 큰 수, 소수, 약수, 넓이, 평균, 백분율, 비례식, 정수, 소인수분해, 일차방정식, 좌표평면, 평행선의 각, 다각형, 지수법칙, 연립방정식, 일차함수, 일차부등식, 피타고라스 정리, 확률, 제곱근, 인수분해, 이차방정식, 이차함수, 삼각비, 중앙값, 분산. 별, 코인, 스티커, 레벨.">
 <style>
 :root{--ink:#2B2F45;--muted:#6F7590;--bg:#FFF8EC;--card:#fff;--line:#F0E4CC;--brand:#FF9F43;--ok:#22A06B;--bad:#E5484D}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,8 +18,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hello h1{margin:0;font-size:28px;letter-spacing:-.03em}.hello p{margin:4px 0 0;color:#6B5A3A;font-weight:600}
 .mascot{flex:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.06))}.mascot.cheer{animation:hop .5s ease 2}.mascot.oops{animation:wob .4s}
 @keyframes hop{50%{transform:translateY(-10px)}}@keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-.grades{display:flex;gap:8px;margin:14px 0;overflow-x:auto}
-.grades button{flex:1;min-width:60px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 0;font-weight:800;font-size:16px}
+.grades{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:14px 0}
+@media(max-width:560px){.grades{grid-template-columns:repeat(6,1fr)}.grades button.mid{grid-column:span 2}}
+.grades button{min-width:0;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 0;font-weight:800;font-size:16px}
+.grades button.mid{border-color:#C9D6F0;color:#2F5D9E}.grades button.mid.on{background:#2F5D9E;border-color:#2F5D9E;box-shadow:0 4px 0 #1E3F70;color:#fff}
 .grades button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 0 #D97E22}
 .mission{background:#4C7DFF;color:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 0 #3558C9}
 .mission.done{background:#22A06B;box-shadow:0 6px 0 #17774F}
@@ -99,11 +101,16 @@ h2{font-size:19px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}h2:
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}.confetti div{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.2s ease-in forwards}
 @keyframes fall{to{top:110%;transform:rotate(720deg)}}
 @media (max-width:520px){.bubble{font-size:18px}.micons small{display:none}.ask .mascot{width:52px;height:52px}.dock button{padding:6px 10px}}
+.eqcard{background:#fff;border:3px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;font-size:28px;font-weight:800;max-width:520px;margin:0 auto;letter-spacing:.5px}
+.eqcard small{display:block;font-size:14px;font-weight:600;color:#777;margin-top:8px;letter-spacing:0}
+.brace{display:inline-flex;flex-direction:column;gap:6px;border-left:4px solid #0F9D8A;border-radius:14px 0 0 14px;padding:4px 0 4px 16px;text-align:left}
+.nums.data .num{cursor:default;font-size:22px}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script src="games.js"></script>
+<script src="games-mid.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

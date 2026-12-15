@@ -417,6 +417,6 @@
   window.PG = {
     games: G,
     topics: [['수와 연산', '#4C7DFF'], ['도형', '#22A06B'], ['측정', '#FF9F43'], ['규칙과 관계', '#9B6BFF'], ['자료와 가능성', '#E5675A']],
-    util: { div, btn, S, box, T, ri, pick1, shuf, frHTML }
+    util: { div, btn, S, box, T, ri, pick1, shuf, frHTML, mc, near, red, fr, gcd, confirm }
   };
 })();
