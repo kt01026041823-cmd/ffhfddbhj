@@ -62,7 +62,7 @@
   }
   const missionDone = () => S.mission[today() + '-' + S.grade];
 
-  const gn = g => (g <= 6 ? '초' + g : '중' + (g - 6));
+  const gn = g => (g <= 6 ? '초' + g : g <= 9 ? '중' + (g - 6) : '고' + (g - 9));
   /* ── 홈 ── */
   function home() {
     stopSpeech();
@@ -72,7 +72,7 @@
     app.innerHTML = `
       <header class="top"><a class="back" href="../index.html">← 고등 준비 교실</a><span class="sp"></span><span class="chip">⭐ ${totalStars()}</span><span class="chip">🪙 ${S.coins}</span></header>
       <section class="hello">${mascot(done ? 'cheer' : 'happy', 92)}<div><h1>수학 놀이터</h1><p>${done ? '오늘 미션 완료! 자유롭게 놀아도 좋아요 🎉' : '안녕! 나는 몽이야. 오늘도 같이 수학 놀이 해 볼까?'}</p></div></section>
-      <div class="grades">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<button data-g="${g}" class="${S.grade === g ? 'on' : ''} ${g > 6 ? 'mid' : ''}">${gn(g)}</button>`).join('')}</div>
+      <div class="grades">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => `<button data-g="${g}" class="${S.grade === g ? 'on' : ''} ${g > 9 ? 'hi' : g > 6 ? 'mid' : ''}">${gn(g)}</button>`).join('')}</div>
       <section class="mission ${done ? 'done' : ''}">
         <div class="mh"><b>오늘의 미션</b><small>${gn(S.grade)} · 게임 5개 × 3문제</small></div>
         <div class="micons">${ms.map(g => `<span title="${g.t}"><i>${g.icon}</i><small>${g.t}</small></span>`).join('')}</div>

@@ -43,6 +43,8 @@
     if (lab) { const [lx, ly] = P(cx, cy, r + 20, (a1 + a2) / 2); T(s, lx, ly + 6, lab, { size: 16, bold: true, fill: col }); }
   }
 
+  PG.mid = { m, p, SUP, nz, lin, card, fracS, fmtF, plane, P, arc };
+
   /* ═════════ 중1 ═════════ */
   add('integer', '정수 수직선', '수와 연산', '➖', [7, 7], lv => {
     if (lv === 1) {
@@ -303,6 +305,7 @@
   }, '√ 꺼내기, 곱하기, 덧셈, 유리화');
 
   const poly = (a, b, c) => lin([a, 'x²'], [b, 'x'], [c, '']);
+  PG.mid.poly = poly;
   const fac = (a, p) => `(${a === 1 ? '' : a}x ${p < 0 ? '−' : '+'} ${Math.abs(p)})`;
   const facS = (a, p, b, q) => (a === b && p === q ? fac(a, p) + '²' : fac(a, p) + fac(b, q));
   const expand = (a, p, b, q) => [a * b, a * q + b * p, p * q].join();
