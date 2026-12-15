@@ -76,10 +76,14 @@
     grat: root.append('g'), base: root.append('g'), hl: root.append('g'), lines: root.append('g'),
     prov: root.append('g'), marks: root.append('g'), labels: root.append('g'), fx: root.append('g')
   };
+  L.relief = root.insert('g', ':first-child').attr('class', 'relief');
+  L.det = root.insert('g', () => L.hl.node()).attr('class', 'det');
+  L.plab = root.insert('g', () => L.marks.node()).attr('class', 'plab');
   const M = { track: null, proj: null, path: null, feats: [], W: 0, H: 0, k: 1, t: d3.zoomIdentity };
 
   const zoom = d3.zoom().scaleExtent([0.3, 60]).clickDistance(5)
-    .on('zoom', e => { M.t = e.transform; M.k = e.transform.k; root.attr('transform', e.transform); scaleMarks(); });
+    .on('zoom', e => { M.t = e.transform; M.k = e.transform.k; root.attr('transform', e.transform); scaleMarks(); updScale(); })
+    .on('end', () => { updRelief(); updDetail(); });
   svg.call(zoom).on('dblclick.zoom', null);
 
   const WORLD_FEATS = topojson.feature(GEO_WORLD, GEO_WORLD.objects.countries).features;
@@ -115,6 +119,7 @@
     }
     M.path = d3.geoPath(M.proj);
     drawBase();
+    drawRelief(); drawDetail();
   }
 
   function drawBase() {
@@ -161,6 +166,114 @@
   function scaleMarks() {
     const s = 1 / M.k;
     root.selectAll('.mk').attr('transform', function () { return `translate(${this.__x},${this.__y}) scale(${s})`; });
+  }
+
+  /* ── 지형 그림 · 확대하면 더 자세해지는 지도 ── */
+  const RELIEF = window.GEO_RELIEF, DET = window.GEO_DETAIL;
+  let reliefOn = true;
+  try { reliefOn = localStorage.getItem('geo-relief') !== '0'; } catch (e) {}
+  const DM = { places: [], rivers: [], muniLab: [], peaks: [] };
+  /* 투영 전 좌표(raw) 상자 → 화면 좌표 사각형 */
+  function rawRect(b) { const s = M.proj.scale(), t = M.proj.translate(); return [t[0] + s * b[0], t[1] - s * b[1], s * (b[2] - b[0]), s * (b[1] - b[3])]; }
+  function viewRect() { const t = M.t; return [-t.x / t.k, -t.y / t.k, (M.W - t.x) / t.k, (M.H - t.y) / t.k]; }
+  function drawRelief() {
+    L.relief.selectAll('*').remove();
+    const on = reliefOn && !!RELIEF;
+    wrap.classList.toggle('relief', on);
+    const btn = $('#zrel'); if (btn) btn.setAttribute('aria-pressed', on);
+    if (!on) return;
+    const kr = M.track.key === 'korea';
+    if (!kr) { defs.append('clipPath').attr('id', 'clipSph').append('path').attr('d', M.path({ type: 'Sphere' })); L.relief.attr('clip-path', 'url(#clipSph)'); }
+    else L.relief.attr('clip-path', null);
+    (RELIEF[kr ? 'korea' : 'world'] || []).forEach(lv => { const g = L.relief.append('g').node(); g.__lv = lv; g.__done = new Set(); });
+    updRelief();
+  }
+  function updRelief() {
+    if (!reliefOn || !RELIEF || !M.proj) return;
+    const v = viewRect();
+    L.relief.selectAll('g').each(function () {
+      const lv = this.__lv; if (!lv || M.k < lv.min) return;
+      lv.p.forEach(pc => {
+        if (this.__done.has(pc.f)) return;
+        const [x, y, w, h] = rawRect(pc.b);
+        if (x > v[2] || y > v[3] || x + w < v[0] || y + h < v[1]) return;
+        this.__done.add(pc.f);
+        d3.select(this).append('image').attr('href', 'relief/' + pc.f).attr('x', x).attr('y', y)
+          .attr('width', w + 0.5).attr('height', h + 0.5).attr('preserveAspectRatio', 'none');
+      });
+    });
+  }
+  const shortCity = n => n.replace(/(특별자치시|특별시|광역시|직할시)$/, '').replace(/^(.{2,})시$/, '$1');
+  function drawDetail() {
+    L.det.selectAll('*').remove(); L.plab.selectAll('*').remove();
+    DM.places = []; DM.rivers = []; DM.muniLab = []; DM.peaks = [];
+    if (!DET) return;
+    const kr = M.track.key === 'korea';
+    const near = kr ? c => c[0] > 96 && c[0] < 156 && c[1] > 16 && c[1] < 58 : () => true;
+    const line = d3.line();
+    DET.lakes.forEach(([r, n, polys]) => {
+      if (!near(polys[0][0])) return;
+      L.det.append('path').attr('class', 'lake').attr('d', polys.map(ring => line(ring.map(c => M.proj(c))) + 'Z').join(''));
+    });
+    DET.rivers.forEach(([r, n, pts]) => {
+      if (!near(pts[0])) return;
+      const el = L.det.append('path').attr('class', 'riv').attr('d', line(pts.map(c => M.proj(c)))).node();
+      el.__r = r; el.__kr = pts.some(c => c[0] > 124 && c[0] < 131 && c[1] > 33 && c[1] < 43);
+      DM.rivers.push(el);
+      if (n) DM.places.push({ p: M.proj(pts[Math.floor(pts.length / 2)]), n, r: Math.max(2, r), riv: 1 });
+    });
+    if (kr && DET.muni) {
+      const o = DET.muni.objects.skorea_municipalities_geo;
+      L.det.append('path').attr('class', 'muni').attr('d', M.path(topojson.mesh(DET.muni, o, (a, b) => a !== b)));
+      topojson.feature(DET.muni, o).features.forEach(f => { const c = M.path.centroid(f); if (isFinite(c[0])) DM.muniLab.push({ p: c, n: f.properties.name, r: 11, muni: 1 }); });
+    }
+    DET.places.forEach(([x, y, n, r, cap]) => { if (near([x, y])) DM.places.push({ p: M.proj([x, y]), n: shortCity(n), r, cap }); });
+    DET.peaks.forEach(([x, y, n, el, r]) => { if (near([x, y])) DM.peaks.push({ p: M.proj([x, y]), n: n + (el ? ` ${el.toLocaleString('ko-KR')}m` : ''), r: r + 1, peak: 1 }); });
+    updDetail();
+  }
+  /* 확대 정도에 맞춰 보여 줄 이름 고르기 (겹치면 빼기) */
+  function updDetail() {
+    if (!DET || !M.proj) return;
+    const kr = M.track.key === 'korea', k = M.k * Math.min(1, M.W / 860);
+    const lim = kr ? (k < 0.8 ? 2 : k < 1.4 ? 4 : k < 2.2 ? 6 : k < 3.5 ? 8 : 10) : (k < 1.5 ? 0 : k < 2.6 ? 2 : k < 4.5 ? 3 : 4);
+    const capOk = kr || k >= 1.5;
+    DM.rivers.forEach(el => { const show = kr ? (el.__kr ? k >= 1.2 : el.__r <= 4) : el.__r <= (k < 2 ? 3 : k < 4 ? 5 : 6); el.style.display = show ? '' : 'none'; });
+    wrap.classList.toggle('z-muni', kr && k >= 2.4);
+    L.plab.selectAll('*').remove();
+    const v = viewRect(), t = M.t;
+    let cand = DM.places.filter(d => d.riv ? d.r <= lim + (kr ? 4 : 0) && k >= (kr ? 1.6 : 2) : d.r <= lim || (capOk && d.cap && d.r <= lim + 2));
+    cand = cand.concat(DM.peaks.filter(d => d.r <= lim + (kr ? 4 : 1) && k >= (kr ? 1.6 : 2.2)));
+    if (kr && k >= 4) cand = cand.concat(DM.muniLab);
+    cand.sort((a, b) => (b.cap || 0) - (a.cap || 0) || a.r - b.r || (a.muni || 0) - (b.muni || 0));
+    const boxes = [], rivSeen = new Set();
+    for (const d of cand) {
+      if (d.riv && rivSeen.has(d.n)) continue;
+      const [x, y] = d.p;
+      if (!isFinite(x) || x < v[0] || x > v[2] || y < v[1] || y > v[3]) continue;
+      const sx = x * t.k + t.x, sy = y * t.k + t.y, w = d.n.length * 12 + 16;
+      const b = [sx - 6, sy - 9, sx + w, sy + 9];
+      if (boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+      boxes.push(b); if (d.riv) rivSeen.add(d.n);
+      if (boxes.length > 140) break;
+      const g = L.plab.append('g').attr('class', 'mk ' + (d.cap ? 'cap' : d.muni ? 'mn' : d.peak ? 'peak' : d.riv ? 'rv' : 'ct'));
+      g.node().__x = x; g.node().__y = y;
+      if (d.peak) g.append('path').attr('d', 'M0 -5 L5 4 L-5 4 Z');
+      else if (!d.muni && !d.riv) g.append('circle').attr('r', d.cap ? 4 : 3);
+      g.append('text').attr('x', d.muni || d.riv ? 0 : 7).attr('y', 4).attr('text-anchor', d.muni || d.riv ? 'middle' : 'start').text(d.n);
+    }
+    scaleMarks();
+  }
+  function updScale() {
+    const el = $('#scalebar'); if (!el || !M.proj) return;
+    const t = M.t, cx = M.W / 2, cy = M.H / 2;
+    const a = M.proj.invert([(cx - 50 - t.x) / t.k, (cy - t.y) / t.k]), b = M.proj.invert([(cx + 50 - t.x) / t.k, (cy - t.y) / t.k]);
+    if (!a || !b || !isFinite(a[0]) || !isFinite(b[0])) { el.hidden = true; return; }
+    const kmPer = d3.geoDistance(a, b) * 6371 / 100;
+    if (!(kmPer > 0)) { el.hidden = true; return; }
+    const raw = kmPer * 110, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const nice = [5, 2, 1].map(m => m * p).find(v => v <= raw) || p;
+    el.hidden = false;
+    el.innerHTML = `<i style="width:${Math.round(nice / kmPer)}px"></i><span>${nice >= 1 ? nice.toLocaleString('ko-KR') + ' km' : Math.round(nice * 1000) + ' m'}</span>`;
   }
 
   /* ── 지도 위 대상 찾기·그리기 ── */
@@ -648,6 +761,12 @@
   /* ── 조작 버튼 ── */
   $('#zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.6);
   $('#zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
+  $('#zrel').onclick = () => {
+    reliefOn = !reliefOn;
+    try { localStorage.setItem('geo-relief', reliefOn ? '1' : '0'); } catch (e) {}
+    drawRelief();
+    toast(reliefOn ? '지형 그림을 켰어요 — 확대할수록 더 자세해져요' : '지형 그림을 껐어요');
+  };
   $('#zfit').onclick = () => fly(S.unit ? S.unit.cam : S.track.home);
   $('#zsnd').onclick = function () { SFX.on = !SFX.on; this.setAttribute('aria-pressed', SFX.on); this.style.opacity = SFX.on ? 1 : 0.45; };
   $('#theme').onclick = () => {

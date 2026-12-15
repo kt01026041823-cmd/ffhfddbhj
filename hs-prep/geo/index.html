@@ -203,8 +203,11 @@ h3.sub{font:700 15px var(--f-body);margin:0 0 8px;color:var(--muted)}
 .how span::before{content:"●";color:#F5C443;margin-right:6px;font-size:10px;vertical-align:2px}
 
 @media (max-width:900px){
-  .stage{grid-template-columns:1fr;grid-template-rows:46vh 1fr}
-  .panel{border-left:0;border-top:1px solid var(--line)}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:46vh 1fr}
+  .top{gap:6px;padding-left:10px;padding-right:10px}
+  .tbtn{padding:6px 9px;font-size:12.5px}
+  .panel{border-left:0;border-top:1px solid var(--line);min-width:0;max-width:100vw}
+  .stage>*{min-width:0}
   .uhead{position:static;padding:14px 16px 10px}
   .uhead h1{font-size:19px}
   .body{padding:14px 16px 24px}
@@ -213,6 +216,29 @@ h3.sub{font:700 15px var(--f-body);margin:0 0 8px;color:var(--muted)}
   .caption{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 지형 그림 · 자세한 지도 */
+.relief,.det,.plab{pointer-events:none}
+.mapwrap.relief .land{fill:transparent;stroke:rgba(60,50,35,.5)}
+.mapwrap.relief .land.ctx{fill:rgba(255,255,255,.16);stroke:rgba(60,50,35,.3)}
+.mapwrap.relief.picking .land:hover{fill:rgba(255,214,90,.28)}
+.mapwrap.relief .hl{fill-opacity:.5}
+.mapwrap.relief .grat{stroke:rgba(255,255,255,.35)}
+.riv{fill:none;stroke:#3577BE;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.8}
+.lake{fill:#8DBDE3;stroke:#3577BE;stroke-width:.6;vector-effect:non-scaling-stroke}
+.muni{fill:none;stroke:rgba(70,58,40,.5);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke;display:none}
+.mapwrap.z-muni .muni{display:block}
+.plab text{font:600 11.5px var(--f-body);fill:#1C262C;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:3px;stroke-linejoin:round;letter-spacing:-.02em}
+.plab circle{fill:#fff;stroke:#1C262C;stroke-width:1.4}
+.plab .cap text{font-weight:800;font-size:12.5px}
+.plab .cap circle{fill:#E5462F;stroke:#fff}
+.plab .mn text{font-weight:500;font-size:10.5px;fill:#5B4A2C}
+.plab .rv text{fill:#245E9E;font-style:italic;font-weight:600;font-size:11px}
+.plab .peak path{fill:#7A4A22;stroke:#fff;stroke-width:1}
+.plab .peak text{fill:#5A3516}
+.mapwrap.picking .plab{display:none}
+.scalebar{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--plate);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:600 11.5px var(--f-body);pointer-events:none}
+.scalebar i{display:block;height:6px;border:2px solid var(--ink);border-top:0}
 </style>
 </head>
 <body>
@@ -235,9 +261,11 @@ h3.sub{font:700 15px var(--f-body);margin:0 0 8px;color:var(--muted)}
       <div class="toast" id="toast" aria-live="polite"></div>
       <div class="caption" id="caption" aria-live="polite"></div>
       <div class="legend" id="legend"></div>
+      <div class="scalebar" id="scalebar" hidden></div>
       <div class="mapctl">
         <button id="zin" aria-label="크게 보기">+</button>
         <button id="zout" aria-label="작게 보기">−</button>
+        <button id="zrel" aria-label="지형 그림 켜고 끄기" aria-pressed="true" title="지형 그림"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M1.5 16 7 7l3 4.5L12.5 8 18.5 16z" fill="currentColor" fill-opacity=".25"/><path d="M5.6 9.3 7 7l1.4 2.1"/></svg></button>
         <button id="zfit" aria-label="처음 크기로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
         <button id="zsnd" aria-label="효과음 끄기" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path class="w" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/></svg></button>
       </div>
@@ -268,6 +296,8 @@ h3.sub{font:700 15px var(--f-body);margin:0 0 8px;color:var(--muted)}
 <script src="lib/topojson-client.min.js"></script>
 <script src="data/world.js"></script>
 <script src="data/korea.js"></script>
+<script src="data/detail.js"></script>
+<script src="relief/manifest.js"></script>
 <script src="lessons.js"></script>
 <script src="app.js"></script>
 </body>
