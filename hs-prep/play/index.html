@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>수학 놀이터 · 고등 준비 교실</title>
-<meta name="claude:search" content="초등·중학·고1 수학 게임 앱(초1~고1). 오늘의 미션, 수 세기, 10칸 상자 덧셈, 풍선 뺄셈, 수직선 개구리, 구구단, 시계 맞추기, 돈 내기, 자로 재기, 도형 찾기, 쿠키 나눗셈, 분수 피자, 각도, 큰 수, 소수, 약수, 넓이, 평균, 백분율, 비례식, 정수, 소인수분해, 일차방정식, 좌표평면, 평행선의 각, 다각형, 지수법칙, 연립방정식, 일차함수, 일차부등식, 피타고라스 정리, 확률, 제곱근, 인수분해, 이차방정식, 이차함수, 삼각비, 중앙값, 분산, 나머지정리, 복소수, 근과 계수의 관계, 이차부등식, 이차함수 최대 최소, 순열과 조합, 행렬, 두 점 사이의 거리, 내분점, 직선의 방정식, 원의 방정식, 집합, 필요조건 충분조건, 합성함수, 역함수. 별, 코인, 스티커, 레벨.">
+<meta name="claude:search" content="초등·중학·고등 수학과 과목별 게임 앱(초1~고3). 국어·영어·사회·역사·과학·도덕·기술·정보·한문 놀이터. 오늘의 미션, 수 세기, 10칸 상자 덧셈, 풍선 뺄셈, 수직선 개구리, 구구단, 시계 맞추기, 돈 내기, 자로 재기, 도형 찾기, 쿠키 나눗셈, 분수 피자, 각도, 큰 수, 소수, 약수, 넓이, 평균, 백분율, 비례식, 정수, 소인수분해, 일차방정식, 좌표평면, 평행선의 각, 다각형, 지수법칙, 연립방정식, 일차함수, 일차부등식, 피타고라스 정리, 확률, 제곱근, 인수분해, 이차방정식, 이차함수, 삼각비, 중앙값, 분산, 나머지정리, 복소수, 근과 계수의 관계, 이차부등식, 이차함수 최대 최소, 순열과 조합, 행렬, 두 점 사이의 거리, 내분점, 직선의 방정식, 원의 방정식, 집합, 필요조건 충분조건, 합성함수, 역함수, 지수와 로그, 삼각함수, 수열, 극한, 미분, 적분, 확률분포, 조건부확률, 벡터, 이차곡선, 맞춤법, 속담, 사자성어, 영어 단어 듣기, 철자, 연표, 나라와 수도, 원소 기호, 단위, 이진수, 한자. 별, 코인, 스티커, 레벨.">
 <style>
 :root{--ink:#2B2F45;--muted:#6F7590;--bg:#FFF8EC;--card:#fff;--line:#F0E4CC;--brand:#FF9F43;--ok:#22A06B;--bad:#E5484D}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hello h1{margin:0;font-size:28px;letter-spacing:-.03em}.hello p{margin:4px 0 0;color:#6B5A3A;font-weight:600}
 .mascot{flex:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.06))}.mascot.cheer{animation:hop .5s ease 2}.mascot.oops{animation:wob .4s}
 @keyframes hop{50%{transform:translateY(-10px)}}@keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-.grades{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0}
+.grades{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:14px 0}
 @media(max-width:640px){.grades{grid-template-columns:repeat(12,1fr)}.grades button{grid-column:span 2}.grades button.mid,.grades button.hi{grid-column:span 3}}
 .grades button{min-width:0;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 0;font-weight:800;font-size:16px}
 .grades button.mid{border-color:#C9D6F0;color:#2F5D9E}.grades button.mid.on{background:#2F5D9E;border-color:#2F5D9E;box-shadow:0 4px 0 #1E3F70;color:#fff}
@@ -107,13 +107,32 @@ h2{font-size:19px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}h2:
 .brace{display:inline-flex;flex-direction:column;gap:6px;border-left:4px solid #0F9D8A;border-radius:14px 0 0 14px;padding:4px 0 4px 16px;text-align:left}
 .mat{display:inline-grid;grid-template-columns:repeat(2,auto);gap:2px 14px;padding:2px 10px;border-left:3px solid #2B2F45;border-right:3px solid #2B2F45;border-radius:8px;vertical-align:middle}.mat i{font-style:normal;text-align:center;min-width:1.4em}
 .nums.data .num{cursor:default;font-size:22px}
+.subj{display:flex;gap:6px;overflow-x:auto;margin:10px 0 2px;padding-bottom:4px;scrollbar-width:none}.subj a{flex:none;text-decoration:none;color:#2B2F45;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px}.subj a.on{background:#2B2F45;border-color:#2B2F45;color:#fff}
+.picks.long{grid-template-columns:1fr}.picks.long .tile{font-size:17px;min-height:54px;text-align:left;padding:12px 16px;line-height:1.35}.picks.two2{grid-template-columns:1fr 1fr}
+.eqcard.txt{font-size:20px;line-height:1.5;font-weight:700}.eqcard .hl{color:#4C7DFF;font-size:24px}.eqcard .flag{font-size:44px;vertical-align:middle}
+.hz{font-family:"Noto Serif KR","Noto Serif CJK KR","Batang",serif;font-weight:700}.hz.big{font-size:84px;line-height:1.1}
+.elem{display:inline-grid;place-items:center;width:110px;height:110px;border:4px solid #22A06B;border-radius:16px;font-size:48px;position:relative}.elem small{position:absolute;top:6px;left:10px;font-size:16px;margin:0;color:#22A06B}
+.pairs{display:grid;grid-template-columns:2fr 3fr;gap:10px;max-width:640px;margin:0 auto}.pcol{display:grid;gap:8px;align-content:start}.pb{border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px 10px;font-weight:800;font-size:16px;text-align:left;box-shadow:0 3px 0 var(--line)}.pb.d{font-weight:600;font-size:14px;line-height:1.35}.pb.sel{border-color:#4C7DFF;background:#EEF3FF}.pb.yes{border-color:var(--ok);background:#E5F7EE;opacity:.75}.pb.no{border-color:var(--bad);background:#FDECEC;animation:shake .3s}
+.tline{display:grid;gap:8px;max-width:520px;margin:0 auto}.tev{display:flex;align-items:center;gap:12px;border:3px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:17px;text-align:left;box-shadow:0 3px 0 var(--line)}.tev i{flex:none;width:30px;height:30px;border-radius:50%;background:#F1F3FA;display:grid;place-items:center;font-style:normal;color:#fff}.tev:disabled{opacity:1;border-color:#9B6BFF}.tev:disabled i{background:#9B6BFF}
+.spell{display:grid;gap:14px;justify-items:center}.slots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.slots span{width:34px;height:44px;border-bottom:4px solid #C9CFE3;display:grid;place-items:center;font-size:26px;font-weight:800}.slots span.on{border-color:#4C7DFF}.letters{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:520px}.lt{width:48px;height:52px;border:3px solid var(--line);background:#fff;border-radius:12px;font-size:24px;font-weight:800;box-shadow:0 3px 0 var(--line)}.lt:disabled{opacity:.25}.spell .row,.listen{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.listen{margin-bottom:14px}.peek{font-size:26px;font-weight:800;min-width:80px;text-align:center}
+.bulbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.bulb{display:grid;justify-items:center;gap:2px;background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 10px;min-width:50px}.bulb i{font-style:normal;font-size:28px;filter:grayscale(1);opacity:.5}.bulb.on i{filter:none;opacity:1}.bulb b{font-size:22px}.bulb small{color:#777}
+.frac2{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em}.frac2 b{border-bottom:2px solid currentColor;padding:0 4px}.frac2 i{font-style:normal;padding:0 4px}
+.tb{border-collapse:collapse;margin:0 auto;font-size:20px}.tb th,.tb td{border:2px solid var(--line);padding:6px 14px}.tb th{background:#F6F7FB}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="games.js"></script>
-<script src="games-mid.js"></script>
-<script src="games-hs.js"></script>
-<script src="app.js"></script>
+<script>
+/* 과목 고르기: ?s=kor 처럼 주소에 과목을 붙이면 그 과목 놀이터가 열려요 */
+window.PLAY_SUBJECTS = [['math', '수학', '➗'], ['kor', '국어', '📖'], ['eng', '영어', '🔤'], ['soc', '사회·역사', '🌏'], ['sci', '과학', '🔬'], ['eth', '도덕·윤리', '💗'], ['tech', '기술·정보', '💻'], ['han', '한문', '🀄'], ['int', '통합교과', '🌱']];
+(function () {
+  const q = new URLSearchParams(location.search).get('s'), sid = PLAY_SUBJECTS.some(x => x[0] === q) ? q : 'math';
+  window.PLAY_SID = sid;
+  window.SCH = { g: (k, o) => { (window.SCHD = window.SCHD || {})[k] = o; } };
+  const list = sid === 'math' ? ['games.js', 'games-mid.js', 'games-hs.js', 'games-hs2.js']
+    : ['games.js'].concat(['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'm1', 'm2', 'm3'].map(g => '../school/data/' + g + '.js'), ['data-hs.js', 'subj.js']);
+  list.concat('app.js').forEach(src => { const e = document.createElement('script'); e.src = src; e.async = false; document.body.appendChild(e); });
+})();
+</script>
 </body>
 </html>

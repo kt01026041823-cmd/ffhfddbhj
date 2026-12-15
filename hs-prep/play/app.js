@@ -1,9 +1,13 @@
-/* 수학 놀이터 — 화면과 진행 */
+/* 놀이터 — 화면과 진행 (수학 및 과목별 놀이터 공용) */
 (function () {
   const { div, btn, shuf, frHTML } = PG.util;
   const GAMES = PG.games, byId = Object.fromEntries(GAMES.map(g => [g.id, g]));
   const KEY = 'hs-prep-play';
+  const SUBJ = PG.subject || { id: 'math', title: '수학 놀이터', hello: '안녕! 나는 몽이야. 오늘도 같이 수학 놀이 해 볼까?', grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+  const GK = SUBJ.id === 'math' ? 'grade' : 'grade_' + SUBJ.id;
+  document.title = SUBJ.title + ' · 고등 준비 교실';
   const S = Object.assign({ grade: 1, coins: 0, best: {}, lv: {}, stickers: [], days: [], mission: {}, sound: true, voice: true, solved: 0 }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+  if (!SUBJ.grades.includes(S[GK])) S[GK] = SUBJ.grades.find(g => g >= (S.grade || 1)) || SUBJ.grades[SUBJ.grades.length - 1];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const app = document.getElementById('app');
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -25,12 +29,12 @@
     pop() { tone(320, .08, 'square', .06); }, coin() { tone(988, .07); tone(1318, .12, 'sine', .12, .07); },
     win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, .2, 'sine', .14, i * .12)); }
   };
-  function say(t) {
+  function say(t, lang) {
     if (!S.voice || !window.speechSynthesis) return;
     try {
       speechSynthesis.cancel();
-      const clean = String(t).replace(/<[^>]+>/g, '').replace(/(\d+)\/(\d+)/g, '$2분의 $1').replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu, '').replace(/□/g, '네모').replace(/×/g, '곱하기').replace(/÷/g, '나누기').replace(/−/g, '빼기').replace(/\+/g, '더하기').replace(/=\s*\?/g, '는?');
-      const u = new SpeechSynthesisUtterance(clean); u.lang = 'ko-KR'; u.rate = 1.03; speechSynthesis.speak(u);
+      const clean = lang ? String(t) : String(t).replace(/<[^>]+>/g, '').replace(/(\d+)\/(\d+)/g, '$2분의 $1').replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu, '').replace(/□/g, '네모').replace(/×/g, '곱하기').replace(/÷/g, '나누기').replace(/−/g, '빼기').replace(/\+/g, '더하기').replace(/=\s*\?/g, '는?');
+      const u = new SpeechSynthesisUtterance(clean); u.lang = lang || 'ko-KR'; u.rate = lang ? .85 : 1.03; speechSynthesis.speak(u);
     } catch (e) {}
   }
 
@@ -47,20 +51,21 @@
 
   const STICK = ['🦊', '🐼', '🐯', '🐨', '🐸', '🐙', '🦄', '🐳', '🦖', '🐝', '🦋', '🐢', '🍉', '🍔', '🍦', '🍰', '🚀', '🚂', '🚁', '⛵', '🎸', '🎨', '🏆', '👑', '🌈', '🌋', '🪐', '💎', '🧸', '🎁'];
   const totalStars = () => Object.values(S.best).reduce((a, b) => a + b, 0);
-  const lvOf = g => S.lv[g.id] || clamp(1 + (S.grade - g.g[0]), 1, 5);
-  const inGrade = g => g.g[0] <= S.grade && S.grade <= g.g[1];
+  const lvOf = g => S.lv[g.id] || g.lv0 || clamp(1 + (S[GK] - g.g[0]), 1, 5);
+  const inGrade = g => g.g[0] <= S[GK] && S[GK] <= g.g[1];
 
   /* 하루 미션: 날짜와 학년으로 정해지는 5게임 */
   function seeded(seed) { let x = seed % 2147483647 || 1; return () => (x = x * 16807 % 2147483647) / 2147483647; }
   function missionGames() {
-    const d = new Date(), rnd = seeded(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() + S.grade * 7919);
+    const d = new Date(), rnd = seeded(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() + S[GK] * 7919);
     const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const cur = sh(GAMES.filter(inGrade)), rev = sh(GAMES.filter(g => g.g[1] < S.grade));
+    const cur = sh(GAMES.filter(inGrade)), rev = sh(GAMES.filter(g => g.g[1] < S[GK]));
     const out = cur.slice(0, rev.length ? 4 : 5).concat(rev.slice(0, 1));
-    for (const g of sh(GAMES.filter(g => g.g[0] <= S.grade))) { if (out.length >= 5) break; if (!out.includes(g)) out.push(g); }
+    for (const g of sh(GAMES.filter(g => g.g[0] <= S[GK]))) { if (out.length >= 5) break; if (!out.includes(g)) out.push(g); }
     return out.slice(0, 5);
   }
-  const missionDone = () => S.mission[today() + '-' + S.grade];
+  const MK = () => today() + '-' + (SUBJ.id === 'math' ? '' : SUBJ.id + '-') + S[GK];
+  const missionDone = () => S.mission[MK()];
 
   const gn = g => (g <= 6 ? '초' + g : g <= 9 ? '중' + (g - 6) : '고' + (g - 9));
   /* ── 홈 ── */
@@ -71,21 +76,22 @@
     let streak = 0; for (let i = 0; ; i++) { const d = new Date(); d.setDate(d.getDate() - i); const k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; if (S.days.includes(k)) streak++; else if (i) break; else continue; if (i > 400) break; }
     app.innerHTML = `
       <header class="top"><a class="back" href="../index.html">← 고등 준비 교실</a><span class="sp"></span><span class="chip">⭐ ${totalStars()}</span><span class="chip">🪙 ${S.coins}</span></header>
-      <section class="hello">${mascot(done ? 'cheer' : 'happy', 92)}<div><h1>수학 놀이터</h1><p>${done ? '오늘 미션 완료! 자유롭게 놀아도 좋아요 🎉' : '안녕! 나는 몽이야. 오늘도 같이 수학 놀이 해 볼까?'}</p></div></section>
-      <div class="grades">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => `<button data-g="${g}" class="${S.grade === g ? 'on' : ''} ${g > 9 ? 'hi' : g > 6 ? 'mid' : ''}">${gn(g)}</button>`).join('')}</div>
+      ${window.PLAY_SUBJECTS ? `<nav class="subj">${PLAY_SUBJECTS.map(([id, nm, ic]) => `<a href="?s=${id}" class="${id === SUBJ.id ? 'on' : ''}">${ic} ${nm}</a>`).join('')}</nav>` : ''}
+      <section class="hello">${mascot(done ? 'cheer' : 'happy', 92)}<div><h1>${SUBJ.title}</h1><p>${done ? '오늘 미션 완료! 자유롭게 놀아도 좋아요 🎉' : SUBJ.hello}</p></div></section>
+      <div class="grades">${SUBJ.grades.map(g => `<button data-g="${g}" class="${S[GK] === g ? 'on' : ''} ${g > 9 ? 'hi' : g > 6 ? 'mid' : ''}">${gn(g)}</button>`).join('')}</div>
       <section class="mission ${done ? 'done' : ''}">
-        <div class="mh"><b>오늘의 미션</b><small>${gn(S.grade)} · 게임 5개 × 3문제</small></div>
+        <div class="mh"><b>오늘의 미션</b><small>${gn(S[GK])} · 게임 5개 × 3문제</small></div>
         <div class="micons">${ms.map(g => `<span title="${g.t}"><i>${g.icon}</i><small>${g.t}</small></span>`).join('')}</div>
         <button class="go big" id="startM">${done ? '한 번 더 하기' : '미션 시작!'}</button>
       </section>
       <section class="week"><b>🔥 연속 ${streak}일</b><div>${week.map(([n, on, t]) => `<span class="${on ? 'on' : ''} ${t ? 't' : ''}"><i>${on ? '✔' : ''}</i>${n}</span>`).join('')}</div></section>
       ${PG.topics.map(([tp, col]) => {
-        const list = GAMES.filter(g => g.topic === tp && g.g[0] <= S.grade).sort((a, b) => inGrade(b) - inGrade(a) || b.g[0] - a.g[0]);
+        const list = GAMES.filter(g => g.topic === tp && g.g[0] <= S[GK]).sort((a, b) => inGrade(b) - inGrade(a) || b.g[0] - a.g[0]);
         if (!list.length) return '';
         return `<h2 style="--c:${col}">${tp}</h2><div class="cards">${list.map(g => `<button class="card" data-id="${g.id}" style="--c:${col}"><i>${g.icon}</i><b>${g.t}</b><small>${g.d}</small><span class="meta"><span class="st">${'★'.repeat(S.best[g.id] || 0)}<em>${'★'.repeat(3 - (S.best[g.id] || 0))}</em></span><span>${inGrade(g) ? '' : '복습 · '}Lv.${lvOf(g)}</span></span></button>`).join('')}</div>`;
       }).join('')}
       <nav class="dock"><button class="on">🏠<small>홈</small></button><button id="toStk">🎁<small>스티커</small></button><button id="snd">${S.sound ? '🔊' : '🔇'}<small>소리</small></button><button id="vc">${S.voice ? '🗣' : '🤐'}<small>읽어 주기</small></button></nav>`;
-    app.querySelectorAll('.grades button').forEach(b => b.onclick = () => { S.grade = +b.dataset.g; save(); sfx.tap(); home(); });
+    app.querySelectorAll('.grades button').forEach(b => b.onclick = () => { S[GK] = +b.dataset.g; save(); sfx.tap(); home(); });
     app.querySelectorAll('.card').forEach(b => b.onclick = () => play([{ g: byId[b.dataset.id], n: 5 }], false));
     document.getElementById('startM').onclick = () => play(ms.map(g => ({ g, n: 3 })), true);
     document.getElementById('toStk').onclick = stickers;
@@ -111,7 +117,7 @@
 
     function round() {
       if (qi >= queue.length) return finish();
-      const G = queue[qi].g, lv = lvOf(G), r = G.make(lv);
+      const G = queue[qi].g, lv = lvOf(G), r = G.make(lv, S[GK]);
       let tries = 0, lock = false;
       $gn.innerHTML = `<i>${G.icon}</i> ${G.t} <small>Lv.${lv} · ${ri + 1}/${queue[qi].n}</small>`;
       $q.innerHTML = r.qh ? frHTML(r.q) : esc(r.q);
@@ -133,7 +139,7 @@
           else { toast('다시 한 번 해 볼까? 💪', 'bad'); reset && reset(); }
         }
       };
-      const kit = { pad: (el, o, d) => pad(el, o, d), sfx: k => sfx[k] && sfx[k]() };
+      const kit = { pad: (el, o, d) => pad(el, o, d), sfx: k => sfx[k] && sfx[k](), say: (t, l) => say(t, l), voice: () => S.voice };
       if (r.ui) r.ui(ans, done, kit);
       else if (r.mode === 'pick') pickUI(ans, r, done);
       else pad(ans, r, done);
@@ -148,7 +154,7 @@
         const cur = lvOf(x.g); S.lv[x.g.id] = clamp(cur + (st === 3 ? 1 : st === 1 ? -1 : 0), 1, 5); x.lvNew = S.lv[x.g.id]; x.lvOld = cur;
       });
       let bonus = 0;
-      if (isMission) { const k = today() + '-' + S.grade; if (!S.mission[k]) { bonus = 20; S.mission[k] = 1; } if (!S.days.includes(today())) S.days.push(today()); S.days = S.days.slice(-400); }
+      if (isMission) { const k = MK(); if (!S.mission[k]) { bonus = 20; S.mission[k] = 1; } if (!S.days.includes(today())) S.days.push(today()); S.days = S.days.slice(-400); }
       const coins = earned + starsAll + bonus; S.coins += coins; save(); sfx.win();
       app.innerHTML = `<section class="result">${mascot('cheer', 120)}<h1>${isMission ? '오늘의 미션 완료!' : '잘했어요!'}</h1>
         <div class="rlist">${res.map(x => `<div><i>${x.g.icon}</i><b>${x.g.t}</b><span class="st">${'★'.repeat(x.st)}<em>${'★'.repeat(3 - x.st)}</em></span><small>${x.lvNew > x.lvOld ? `Lv.${x.lvNew} 레벨 업! ⬆` : x.lvNew < x.lvOld ? `Lv.${x.lvNew} 연습하기 좋아요` : `Lv.${x.lvNew}`}</small></div>`).join('')}</div>
@@ -186,7 +192,7 @@
   }
   /* 고르기 */
   function pickUI(el, r, done) {
-    const g = div(el, 'picks' + (r.opts.length > 3 ? '' : ' three'));
+    const g = div(el, 'picks' + (r.long ? ' long' : '') + (r.opts.length > 3 ? '' : r.opts.length === 2 ? ' two2' : ' three'));
     r.opts.forEach(o => {
       const b = btn(g, 'tile', r.fmt ? r.fmt(o) : esc(o));
       b.onclick = () => { const ok = String(o) === String(r.ans); b.classList.add(ok ? 'yes' : 'no'); if (!ok) b.disabled = true; done(ok); };
