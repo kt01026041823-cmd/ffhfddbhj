@@ -146,6 +146,41 @@
       return api;
     },
 
+    /* ── 둘 중 하나 고르기 퀴즈: 문장의 ___ 자리에 맞는 말 고르기 ──
+       o: {items:[[문장(___ 포함), 정답, 오답, 풀이]], onChange(st)} → {next()}
+       st: {n(푼 수), right, streak, best} */
+    quick(A, parent, o) {
+      const box = div(parent, 'gk-card big gk-quick');
+      const fb = div(parent, 'gk-card');
+      let deck = [], cur = null, n = 0, right = 0, streak = 0, best = 0, lock = false;
+      const st = () => ({ n, right, streak, best });
+      function next() {
+        if (!deck.length) deck = shuffle(o.items);
+        cur = deck.pop(); lock = false;
+        const [q, a, w] = cur;
+        const parts = esc(q).split('___');
+        box.innerHTML = `<div class="q">${parts[0]}<span class="blank">?</span>${parts[1] || ''}</div><div class="gk-row"></div>`;
+        const row = box.querySelector('.gk-row');
+        shuffle([a, w]).forEach(t => {
+          const b = document.createElement('button'); b.className = 'gk-chip'; b.textContent = t;
+          b.onclick = () => {
+            if (lock) return; lock = true; n++;
+            const ok = t === a;
+            if (ok) { right++; streak++; best = Math.max(best, streak); A.sfx('ok'); b.classList.add('ok'); }
+            else { streak = 0; A.sfx('bad'); b.classList.add('bad'); [...row.children].find(x => x.textContent === a).classList.add('ok'); }
+            box.querySelector('.blank').textContent = a; box.querySelector('.blank').classList.add('fill');
+            fb.innerHTML = (ok ? '✅ ' : '❌ ') + esc(cur[3] || '');
+            o.onChange && o.onChange(st());
+            setTimeout(next, ok ? 1100 : 2200);
+          };
+          row.appendChild(b);
+        });
+      }
+      fb.innerHTML = '알맞은 말을 고르세요.';
+      next(); o.onChange && o.onChange(st());
+      return { next, get: st };
+    },
+
     /* 큰 글씨 카드 (결과 보여 주기) */
     card(parent, html, cls) { return div(parent, 'gk-card ' + (cls || ''), html); }
   };

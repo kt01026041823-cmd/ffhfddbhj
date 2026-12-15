@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>중학 다시 보기 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="중학교 복습 실험실. 정수의 덧셈과 뺄셈 수직선, 일차방정식 저울, 일차함수 기울기와 y절편, 피타고라스 정리, 빛의 반사, 원소와 분자 화학식, 옴의 법칙, 선거의 원칙과 삼권 분립, 9품사, 영어 be동사와 일반동사. 칠판 영상, 직접 해보기, 문제 풀기.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">중학 다시 보기 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'mid', name: '중학 다시 보기', brand: '#0F9D8A',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z" fill="#fff"/><path d="M7 11.5V16c2.5 2 7.5 2 10 0v-4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <rect x="40" y="40" width="200" height="200" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="6"/>
+    <path d="M60 220 L220 60" stroke="#0F9D8A" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="180" r="10" fill="#FFC61A"/><circle cx="180" cy="100" r="10" fill="#FFC61A"/>
+    <path d="M280 230 L400 230 L280 140Z" fill="#FFC61A" stroke="#B07E12" stroke-width="5"/>
+    <circle cx="330" cy="80" r="26" fill="#E5462F"/><circle cx="296" cy="104" r="16" fill="#fff" stroke="#999" stroke-width="3"/><circle cx="364" cy="104" r="16" fill="#fff" stroke="#999" stroke-width="3"/>
+    <text x="140" y="290" text-anchor="middle" font-size="30" font-weight="800" fill="#0F9D8A" font-family="sans-serif">y = ax + b</text></svg>`,
+  hero: { kick: '중학교 때 배운 것 · 수학 · 과학 · 사회 · 국어 · 영어', title: '고등 가기 전 마지막 점검<br>중학 다시 보기', lead: '수직선 산책 · 방정식 저울 · 직선 과녁 · 피타고라스 · 레이저 거울 · 분자 조립 · 옴의 법칙 · 민주 정치 · 9품사 · 영어 동사', ph: '교구 찾기 · 예: 방정식, 반사, 품사' },
+  tracks: [
+    { key: 'm1', title: '중학 수학', short: '수학', c: 't1', sub: '정수 · 방정식 · 일차함수 · 피타고라스', units: window.MID1 },
+    { key: 'm2', title: '중학 과학', short: '과학', c: 't2', sub: '빛의 반사 · 원소와 분자 · 옴의 법칙', units: window.MID2 },
+    { key: 'm3', title: '중학 사회·국어·영어', short: '사회·국어·영어', c: 't3', sub: '민주 정치 · 품사 · 영어 동사', units: window.MID3 }
+  ],
+  popular: ['md-2', 'md-3', 'md-5', 'md-6', 'md-4', 'md-10'],
+  icons: {
+    line: '<path d="M8 40H72"/><path d="M20 34v12M40 34v12M60 34v12"/><path d="M20 30Q40 8 60 30" fill="none"/>',
+    balance: '<path d="M40 14V64M16 28H64M28 64H52"/><path d="M8 44a8 8 0 0 0 16 0L16 28zM56 44a8 8 0 0 0 16 0L64 28z" fill="currentColor" fill-opacity=".2"/>',
+    graph: '<path d="M12 68V12M12 68H70"/><path d="M16 62L66 18" stroke-width="5"/><circle cx="30" cy="50" r="5" fill="currentColor"/><circle cx="54" cy="29" r="5" fill="currentColor"/>',
+    tri: '<path d="M16 64H60V22Z" fill="currentColor" fill-opacity=".2"/><path d="M52 64V56H60"/>',
+    laser: '<path d="M12 62L40 30L68 62" fill="none"/><path d="M24 30H56" stroke-width="6"/><path d="M40 30V12" stroke-dasharray="4 4"/>',
+    atom: '<circle cx="40" cy="36" r="14" fill="currentColor" fill-opacity=".4"/><circle cx="22" cy="54" r="9" fill="currentColor" fill-opacity=".15"/><circle cx="58" cy="54" r="9" fill="currentColor" fill-opacity=".15"/>',
+    ohm: '<path d="M22 60h10v-6a16 16 0 1 1 16 0v6h10" fill="none"/>',
+    vote: '<rect x="14" y="36" width="52" height="32" rx="4" fill="currentColor" fill-opacity=".15"/><path d="M28 36V14h24v22M34 26l5 5 9-10"/>',
+    tags: '<path d="M12 14h26l30 30-24 24-32-32z" fill="currentColor" fill-opacity=".15"/><circle cx="26" cy="28" r="5"/>',
+    verb: '<text x="40" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor" stroke="none" font-family="sans-serif">is/are</text>'
+  }
+});
+</script>
+</body>
+</html>

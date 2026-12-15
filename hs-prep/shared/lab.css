@@ -345,3 +345,8 @@ details.scr summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:
 /* 한문: 한자 칩 글꼴 */
 .gk-hz .gk-chip{font-family:"Noto Serif CJK KR","Noto Serif KR","Batang",serif;font-size:16px}
 .gk-hz.big .gk-chip{font-size:20px}
+/* 둘 중 하나 고르기 */
+.gk-quick .q{font-size:22px;line-height:1.6;margin-bottom:10px}
+.gk-quick .blank{display:inline-block;min-width:70px;padding:0 10px;margin:0 4px;border-bottom:3px solid var(--brand);color:var(--muted);text-align:center}
+.gk-quick .blank.fill{color:var(--brand);font-weight:800}
+.gk-quick .gk-row{justify-content:center}.gk-quick .gk-chip{font-size:18px;padding:10px 22px}

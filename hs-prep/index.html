@@ -49,6 +49,8 @@ a.sub:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,.
 </div></header>
 <main class="main">
   <div class="grid" id="ready"></div>
+  <h2 class="sec">초등·중학 다시 보기</h2>
+  <div class="grid" id="review"></div>
   <div id="soonwrap"><h2 class="sec">곧 열려요</h2>
   <div class="grid" id="soon"></div></div>
   <p class="note">2022 개정 교육과정 고등학교 1학년 공통과목 기준이에요. 진도와 별은 이 브라우저에 저장돼요.</p>
@@ -66,7 +68,9 @@ a.sub:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,.
     { t: '과학탐구실험', s: '탐구의 기초 · 생활 속 탐구 — 5단원 · 가상 실험', c: '#C27A0E', i: '探', href: 'sciexp/index.html', key: 'hs-prep-lab-sciexp', units: 5, lab: 1 },
     { t: '정보 실험실', s: '자료와 정보 · 알고리즘과 프로그래밍 — 6단원', c: '#2563C9', i: '01', href: 'info/index.html', key: 'hs-prep-lab-info', units: 6, lab: 1 },
     { t: '기술·가정 실험실', s: '가정 생활 · 기술의 세계 — 6단원 · 기어·식단·정투상도', c: '#6E8A1E', i: '技', href: 'tech/index.html', key: 'hs-prep-lab-tech', units: 6, lab: 1 },
-    { t: '한문 실험실', s: '한자와 어휘 · 한문 문장과 문학 — 6단원', c: '#5B4A8A', i: '漢', href: 'hanmun/index.html', key: 'hs-prep-lab-hanmun', units: 6, lab: 1 }
+    { t: '한문 실험실', s: '한자와 어휘 · 한문 문장과 문학 — 6단원', c: '#5B4A8A', i: '漢', href: 'hanmun/index.html', key: 'hs-prep-lab-hanmun', units: 6, lab: 1 },
+    { t: '초등 다시 보기', s: '초등 수학 · 과학 · 사회·국어·영어 — 9단원', c: '#F08A24', i: '初', href: 'elem/index.html', key: 'hs-prep-lab-elem', units: 9, lab: 1, review: 1 },
+    { t: '중학 다시 보기', s: '중학 수학 · 과학 · 사회·국어·영어 — 10단원', c: '#0F9D8A', i: '中', href: 'mid/index.html', key: 'hs-prep-lab-mid', units: 10, lab: 1, review: 1 }
   ];
   const stars = k => { try { const d = JSON.parse(localStorage.getItem(k)) || {}; return Object.values(d).reduce((a, v) => a + (v && v.s || 0), 0); } catch (e) { return 0; } };
   const mastered = k => { try { const d = JSON.parse(localStorage.getItem(k)) || {}; return Object.values(d).filter(v => v && v.m).length; } catch (e) { return 0; } };
@@ -76,7 +80,8 @@ a.sub:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,.
     const inner = `<div class="top" style="background:${x.c}"><i>${x.i}</i><em>${badge}</em></div><div class="tx"><b>${x.t}</b><small>${x.s}</small><span class="go">${x.soon ? '곧 열려요' : '들어가기 →'}</span></div>`;
     return x.soon ? `<div class="sub soon">${inner}</div>` : `<a class="sub" href="${x.href}">${inner}</a>`;
   };
-  document.getElementById('ready').innerHTML = S.filter(x => !x.soon).map(card).join('');
+  document.getElementById('ready').innerHTML = S.filter(x => !x.soon && !x.review).map(card).join('');
+  document.getElementById('review').innerHTML = S.filter(x => x.review).map(card).join('');
   document.getElementById('soon').innerHTML = S.filter(x => x.soon).map(card).join('');
   if (!S.some(x => x.soon)) document.getElementById('soonwrap').hidden = true;
   try { const th = localStorage.getItem('hs-prep-theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
