@@ -3,28 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>수학 · 고등 준비 교실</title>
-<meta name="claude:search" content="고1 공통수학1·2 학습 앱. 칠판 그림이 그려지며 설명을 읽어 주는 영상, 슬라이더와 끌기로 직접 해 보는 실험과 미션, 풀 때마다 숫자가 바뀌는 문제, 한 장 정리로 공부한다. 다항식, 방정식과 부등식, 경우의 수, 행렬, 도형의 방정식, 집합과 명제, 함수 단원.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<title>고등 수학 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 공통수학1·2 수학 실험실. 교구실에서 슬라이더와 끌기로 움직이는 고등 수학 교구, 교과 단원마다 칠판 영상, 개념 정리, 직접 해보기, 연속 5문제 마스터 문제 풀기, 용어 단어장. 다항식, 방정식과 부등식, 경우의 수, 행렬, 도형의 방정식, 집합과 명제, 함수, 삼각함수, 지수로그, 수열, 정적분, 이항분포.">
 <link rel="stylesheet" href="../lib/katex/katex.min.css">
-<link rel="stylesheet" href="../shared/course.css">
+<link rel="stylesheet" href="../shared/lab.css">
 </head>
 <body>
-<p style="padding:24px;font:16px sans-serif">수학 교실을 여는 중…</p>
+<p style="padding:24px;font:16px sans-serif">수학 실험실을 여는 중…</p>
 <script src="../lib/katex/katex.min.js"></script>
 <script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
 <script src="units1.js"></script>
 <script src="units2.js"></script>
+<script src="meta.js"></script>
+<script src="tools-extra.js"></script>
 <script>
-Course.start({
-  key: 'math', title: '수학', sub: '공통수학1 · 공통수학2', color: '#2457C5', letter: '∑',
-  chooseLead: '2022 개정 교육과정 고1 공통수학이에요. 영상으로 이해하고, 직접 움직여 보고, 새 문제로 연습해요.',
+Lab.start({
+  key: 'math', name: '고등 수학 실험실',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 19L10 5l7 14z" fill="#fff"/><circle cx="18" cy="6" r="3.4" fill="#FF8A1F"/><rect x="14" y="14" width="7" height="7" rx="2" fill="#C9D3FF"/></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <rect x="12" y="150" width="140" height="140" rx="26" fill="#FF8A1F"/>
+    <path d="M78 262L212 26l134 236z" fill="#2F7BFF" fill-opacity=".92"/>
+    <circle cx="352" cy="78" r="74" fill="#8E5BFF"/>
+    <rect x="276" y="176" width="156" height="112" rx="20" fill="var(--surface)" stroke="var(--line)" stroke-width="5"/>
+    <path d="M292 260c22-46 40-46 58-20s36 26 64-50" fill="none" stroke="#3B5BFD" stroke-width="7" stroke-linecap="round"/>
+    <text x="40" y="232" font-size="54" font-weight="900" fill="#fff" font-family="serif" font-style="italic">x²</text></svg>`,
+  hero: { kick: '공통수학1 · 공통수학2 · 고등 심화 교구', title: '직접 움직이며<br>이해하는 고등 수학', lead: '끌고, 바꾸고, 눌러 보는 고등 수학 교구 · 칠판 영상 · 연속 5문제 마스터', ph: '교구 찾기 · 예: 판별식, 벤 다이어그램, 삼각함수' },
   tracks: [
-    { key: 'm1', title: '공통수학1', sub: '다항식 · 방정식과 부등식 · 경우의 수 · 행렬', pic: '$x^2+5x+6=(x+2)(x+3)$', units: window.MATH1 },
-    { key: 'm2', title: '공통수학2', sub: '도형의 방정식 · 집합과 명제 · 함수와 그래프', pic: '$(x-a)^2+(y-b)^2=r^2$', units: window.MATH2 }
-  ]
+    { key: 'm1', title: '공통수학1', short: '공1', c: 't1', sub: '다항식 · 방정식과 부등식 · 경우의 수 · 행렬', units: window.MATH1 },
+    { key: 'm2', title: '공통수학2', short: '공2', c: 't2', sub: '도형의 방정식 · 집합과 명제 · 함수와 그래프', units: window.MATH2 }
+  ],
+  groups: [{ key: 'x', title: '고등 심화', c: 't3' }],
+  tools: window.MATH_EXTRA,
+  popular: ['m1-7', 'm1-6', 'm2-5', 'm2-3', 'm1-5', 'm1-12', 'x-trig', 'x-integral', 'x-galton', 'm2-8', 'm1-11', 'x-explog']
 });
 </script>
 </body>

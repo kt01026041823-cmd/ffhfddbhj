@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 과학 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 통합과학1·2 과학 실험실. 교구실에서 직접 움직이는 과학 실험, 단원마다 칠판 영상, 개념 정리, 직접 해보기, 연속 5문제 마스터, 용어 단어장. 기본량과 단위, 빅뱅과 스펙트럼, 주기율표, 화학 결합, 판 구조론, 자유 낙하, 운동량과 충격량, 세포막 삼투, 효소, DNA 전사 번역, 지질 시대, 자연선택, 산화 환원, 중화 반응, 생태계, 온실 효과, 전자기 유도, 에너지 효율.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">과학 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="kit.js"></script>
+<script src="units1a.js"></script>
+<script src="units1b.js"></script>
+<script src="units2a.js"></script>
+<script src="units2b.js"></script>
+<script>
+Lab.start({
+  key: 'science', name: '고등 과학 실험실', brand: '#0E9F7A',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="16" r="1.6" fill="#FFC61A"/><circle cx="14" cy="14" r="1.2" fill="#C9F3E4"/></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <circle cx="120" cy="170" r="96" fill="#2F7BFF" fill-opacity=".9"/>
+    <ellipse cx="120" cy="170" rx="140" ry="46" fill="none" stroke="#FF8A1F" stroke-width="8" transform="rotate(-20 120 170)"/>
+    <circle cx="232" cy="122" r="12" fill="#FF8A1F"/>
+    <path d="M300 40h80M314 40v84l-58 104a22 22 0 0 0 19 32h130a22 22 0 0 0 19-32l-58-104V40" fill="var(--surface)" stroke="var(--line)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M272 214h162l12 22a22 22 0 0 1-19 32H277a22 22 0 0 1-19-32z" fill="#0E9F7A" fill-opacity=".85"/>
+    <circle cx="330" cy="236" r="9" fill="#fff" fill-opacity=".8"/><circle cx="370" cy="248" r="6" fill="#fff" fill-opacity=".8"/><circle cx="350" cy="190" r="7" fill="#0E9F7A"/>
+    <path d="M60 296c30-20 60 20 90 0s60 20 90 0" fill="none" stroke="#8E5BFF" stroke-width="7" stroke-linecap="round"/></svg>`,
+  hero: { kick: '통합과학1 · 통합과학2 · 실험 교구', title: '직접 실험하며<br>이해하는 고등 과학', lead: '돌리고, 섞고, 떨어뜨려 보는 과학 교구 · 칠판 영상 · 연속 5문제 마스터', ph: '교구 찾기 · 예: 주기율표, 중화, 자유 낙하, 온실 효과' },
+  tracks: [
+    { key: 's1', title: '통합과학1', short: '통1', c: 't4', sub: '과학의 기초 · 물질과 규칙성 · 시스템과 상호작용', units: [].concat(window.SCI1A, window.SCI1B) },
+    { key: 's2', title: '통합과학2', short: '통2', c: 't2', sub: '변화와 다양성 · 환경과 에너지', units: [].concat(window.SCI2A, window.SCI2B) }
+  ],
+  popular: ['s1-3', 's2-4', 's1-6', 's2-6', 's1-10', 's2-2', 's1-8', 's2-7', 's1-4', 's2-3', 's1-7', 's1-2'],
+  icons: {
+    scale: '<circle cx="14" cy="56" r="4" fill="currentColor"/><circle cx="30" cy="48" r="7" fill="currentColor" fill-opacity=".5"/><circle cx="52" cy="36" r="13" fill="currentColor" fill-opacity=".3"/><path d="M8 68h64" />',
+    spectrum: '<rect x="8" y="26" width="64" height="28" rx="4" fill="currentColor" fill-opacity=".15"/><path d="M22 26v28M34 26v28M58 26v28" stroke-width="5"/>',
+    table: '<rect x="8" y="16" width="12" height="14" rx="2"/><rect x="60" y="16" width="12" height="14" rx="2"/><rect x="8" y="34" width="12" height="14" rx="2" fill="currentColor" fill-opacity=".4"/><rect x="24" y="34" width="12" height="14" rx="2"/><rect x="44" y="34" width="12" height="14" rx="2"/><rect x="60" y="34" width="12" height="14" rx="2" fill="currentColor" fill-opacity=".4"/><rect x="8" y="52" width="12" height="14" rx="2" fill="currentColor" fill-opacity=".4"/><rect x="24" y="52" width="12" height="14" rx="2"/><rect x="44" y="52" width="12" height="14" rx="2"/><rect x="60" y="52" width="12" height="14" rx="2" fill="currentColor" fill-opacity=".4"/>',
+    bond: '<circle cx="24" cy="40" r="14" fill="currentColor" fill-opacity=".3"/><circle cx="56" cy="40" r="16"/><path d="M38 40h2M44 40h-2" /><text x="24" y="45" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">+</text><text x="56" y="45" font-size="14" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">−</text>',
+    plate: '<path d="M6 44h28l6-10 6 10h28" /><path d="M6 44v20h68V44" fill="currentColor" fill-opacity=".2"/><path d="M28 30l-10 0M52 30l10 0" />',
+    fall: '<circle cx="40" cy="12" r="5" fill="currentColor"/><circle cx="40" cy="22" r="5" fill="currentColor" fill-opacity=".7"/><circle cx="40" cy="38" r="5" fill="currentColor" fill-opacity=".5"/><circle cx="40" cy="62" r="5" fill="currentColor" fill-opacity=".3"/><path d="M14 72h52" />',
+    impulse: '<path d="M10 66h60M12 66V14" stroke-opacity=".4"/><path d="M14 66l10-46 10 46z" fill="currentColor" fill-opacity=".3"/><path d="M34 66l18-18 18 18z" fill="currentColor" fill-opacity=".15"/>',
+    cell: '<ellipse cx="40" cy="40" rx="30" ry="24" fill="currentColor" fill-opacity=".15"/><circle cx="36" cy="38" r="9" fill="currentColor" fill-opacity=".4"/><path d="M52 48q4-4 8 0" />',
+    enzyme: '<path d="M10 60h18l8-14 8 14h26v8H10z" fill="currentColor" fill-opacity=".3"/><path d="M28 30l8 14 8-14z" fill="currentColor"/>',
+    dna: '<path d="M24 8c0 16 32 16 32 32S24 56 24 72M56 8c0 16-32 16-32 32s32 16 32 32" /><path d="M28 18h24M28 62h24M34 40h12" stroke-opacity=".5"/>',
+    layers: '<path d="M8 22h64M8 38h64M8 54h64" /><rect x="8" y="14" width="64" height="56" rx="4" fill="currentColor" fill-opacity=".12"/><path d="M30 46q6-6 12 0" stroke-width="3"/>',
+    moth: '<path d="M40 40q-26-26-26 6q14 14 26-6q26-26 26 6q-14 14-26-6" fill="currentColor" fill-opacity=".35"/><path d="M40 28v28" />',
+    redox: '<circle cx="20" cy="40" r="12"/><circle cx="60" cy="40" r="12" fill="currentColor" fill-opacity=".3"/><path d="M32 32q8-10 16 0" /><circle cx="40" cy="26" r="3" fill="currentColor"/>',
+    acid: '<path d="M26 10h28M30 10v20L14 64a6 6 0 0 0 6 8h40a6 6 0 0 0 6-8L50 30V10" /><path d="M19 54h42l5 10a6 6 0 0 1-6 8H20a6 6 0 0 1-6-8z" fill="currentColor" fill-opacity=".35"/>',
+    food: '<path d="M40 70V50M40 50l-16-14M40 50l16-14" /><circle cx="24" cy="30" r="8" fill="currentColor" fill-opacity=".35"/><circle cx="56" cy="30" r="8" fill="currentColor" fill-opacity=".35"/><circle cx="40" cy="12" r="6" fill="currentColor"/>',
+    greenhouse: '<circle cx="18" cy="18" r="8" fill="currentColor" fill-opacity=".5"/><path d="M8 60h64M8 40h64" stroke-dasharray="4 5"/><path d="M30 60V44M30 44l-4 6M48 42v18M48 60l4-6" />',
+    magnet: '<path d="M18 14v28a22 22 0 0 0 44 0V14H48v28a8 8 0 0 1-16 0V14z" fill="currentColor" fill-opacity=".25"/><path d="M18 14h14M48 14h14" stroke-width="7"/>',
+    energy: '<path d="M44 8L22 44h16l-4 28 24-38H42z" fill="currentColor" fill-opacity=".3"/>'
+  }
+});
+</script>
+</body>
+</html>

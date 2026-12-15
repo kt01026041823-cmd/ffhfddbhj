@@ -653,5 +653,5 @@
   }
   try { const th = localStorage.getItem('hs-prep-theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
 
-  window.Course = { start, M, tex, R, poly, frac, num, sgn, gcd, speakTex };
+  window.Course = { start, M, tex, esc, R, poly, frac, num, sgn, gcd, speakTex, Stage, SFX, TTS, plane, drag, svgEl, voiceOf, makeQs };
 })();
