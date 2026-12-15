@@ -59,7 +59,7 @@
     <a href="#home" data-pg="home">홈</a><a href="#tools" data-pg="tools">교구실</a><a href="#courses" data-pg="courses">교과</a><a href="#words" data-pg="words">용어 단어장</a>
   </nav>
   <span class="sp"></span>
-  <a class="homebtn" href="${CFG.home || '../index.html'}">← 전체 과목</a>
+  <a class="homebtn" href="${CFG.home || '../index.html'}">← ${esc(CFG.homeLabel || '전체 과목')}</a>
   <button class="iconbtn" id="theme" aria-label="밝게·어둡게"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.7 1.7M14.3 14.3 16 16M4 16l1.7-1.7M14.3 5.7 16 4"/></svg></button>
 </div></header>
 <main id="main"></main>`;

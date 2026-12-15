@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>학년 고르기 · 초·중 교과서 전 단원</title>
+<meta name="claude:search" content="초등학교 1학년부터 중학교 3학년까지 학년별 교과서 전 단원. 국어, 수학, 통합, 사회, 과학, 영어, 도덕, 실과, 역사, 기술·가정, 정보. 단원마다 칠판 영상, 용어 짝 맞추기, 빈칸 퀴즈, 문제 풀이.">
+<style>
+:root{--ink:#16202E;--muted:#5D6B7E;--line:#E3E8EF;--bg:#F6F4EE;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#13262B;color:#fff;padding:36px 20px 40px}
+.in{max-width:1080px;margin:0 auto}
+header a{color:#BFE7DF;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:clamp(30px,5vw,46px);margin:14px 0 8px;letter-spacing:-.03em}
+header p{margin:0;color:#C9D6D8;font-size:16px;line-height:1.6}
+main{max-width:1080px;margin:8px auto 40px;padding:0 20px}
+h2{font-size:20px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.g{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 2px 0 rgba(0,0,0,.03);transition:transform .15s,box-shadow .15s}
+.g:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.g .top{display:flex;align-items:center;gap:12px}
+.g .badge{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;flex:none}
+.g b{font-size:19px}.g small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.subs span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:#F0F2F5;color:#3B4757}
+.bar{height:8px;border-radius:9px;background:#EEF0F3;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.st{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.x{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:inherit}
+.x i{font-style:normal;font-size:28px}.x small{display:block;color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:26px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="../index.html">← 고등 준비 교실</a>
+  <h1>학년을 골라 주세요</h1>
+  <p>초등학교 1학년부터 중학교 3학년까지, 학년별 교과서 단원을 모두 모았어요.<br>단원마다 칠판 영상 → 용어 짝 맞추기·빈칸 퀴즈 → 문제 풀이 → 개념 정리 순서로 공부해요.</p>
+</div></header>
+<main>
+  <h2>초등학교</h2><div class="grid" id="elem"></div>
+  <h2>중학교</h2><div class="grid" id="mid"></div>
+  <h2>직접 움직이는 특별 교구</h2>
+  <div class="extra">
+    <a class="x" href="../elem/index.html"><i>🍕</i><div><b>초등 다시 보기 실험실</b><small>사탕 배열판 · 분수 피자 · 달 관측소 · 전구 회로 등 9가지</small></div></a>
+    <a class="x" href="../mid/index.html"><i>⚖️</i><div><b>중학 다시 보기 실험실</b><small>방정식 저울 · 직선 과녁 · 레이저 거울 · 분자 조립 등 10가지</small></div></a>
+  </div>
+  <p class="note">2015 개정 교육과정 교과서의 단원 구성을 바탕으로 핵심 개념을 새로 정리했어요(교과서 본문을 옮긴 것은 아니에요). 중학교 사회·역사·과학은 학교와 출판사에 따라 배우는 학년이나 단원 이름이 조금 다를 수 있어요. 진도는 이 브라우저에 저장돼요.</p>
+</main>
+<script src="build.js"></script>
+<script src="data/e1.js"></script><script src="data/e2.js"></script><script src="data/e3.js"></script>
+<script src="data/e4.js"></script><script src="data/e5.js"></script><script src="data/e6.js"></script>
+<script src="data/m1.js"></script><script src="data/m2.js"></script><script src="data/m3.js"></script>
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const mastered = k => { try { const d = JSON.parse(localStorage.getItem('hs-prep-lab-school-' + k)) || {}; return Object.values(d).filter(v => v && v.m).length; } catch (e) { return 0; } };
+  const card = g => {
+    const [k, name, short, col] = g, subs = Object.keys(SCH.all[k] || {}), n = SCH.count(k), m = mastered(k);
+    return `<a class="g" href="grade.html?g=${k}"><div class="top"><span class="badge" style="background:${col}">${esc(short)}</span><div><b>${esc(name)}</b><small>${subs.length}과목 · ${n}단원</small></div></div>
+      <div class="subs">${subs.map(s => `<span>${(SCH.SUBJ[s] || ['📘'])[0]} ${esc(s)}</span>`).join('')}</div>
+      <div class="bar"><i style="width:${n ? m / n * 100 : 0}%;background:${col}"></i></div><div class="st"><span>마스터 ${m} / ${n}</span><span>${m ? '이어서 하기 →' : '시작하기 →'}</span></div></a>`;
+  };
+  document.getElementById('elem').innerHTML = SCH.GRADES.filter(g => g[0][0] === 'e').map(card).join('');
+  document.getElementById('mid').innerHTML = SCH.GRADES.filter(g => g[0][0] === 'm').map(card).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>학년별 교과서 전 단원 · 고등 준비 교실</title>
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+.gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.gpick b{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.gpick a{display:grid;place-items:center;padding:14px 6px;border-radius:14px;background:var(--sunk);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;border:2px solid transparent}
+.gpick a:hover{border-color:var(--brand)}
+.gpick a.on{background:var(--brand);color:#fff}
+.gpick a small{font-weight:600;font-size:11px;opacity:.75}
+</style>
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">학년 교과서를 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="build.js"></script>
+<script>
+  var GK = (new URLSearchParams(location.search).get('g') || 'e1').toLowerCase();
+  if (!SCH.grade(GK)) GK = 'e1';
+  document.write('<script src="data/' + GK + '.js"><\/script>');
+</script>
+<script>
+(function () {
+  const G = SCH.grade(GK), tracks = SCH.tracks(GK), n = tracks.reduce((a, t) => a + t.units.length, 0);
+  const pick = `<div class="gpick"><b>학년 고르기</b>${SCH.GRADES.map(g => `<a href="grade.html?g=${g[0]}" class="${g[0] === GK ? 'on' : ''}">${g[2]}<small>${g[1].replace(/학교|학년/g, '').replace('초등', '초등 ').replace('중', '중학 ')}</small></a>`).join('')}</div>`;
+  Lab.start({
+    key: 'school-' + GK, name: `${G[2]} 교과서 전 단원`, brand: G[3], home: 'index.html', homeLabel: '학년 고르기',
+    logo: '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5c3-1.5 5.5-1.5 8 .5 2.5-2 5-2 8-.5v14c-3-1.5-5.5-1.5-8 .5-2.5-2-5-2-8-.5z" fill="#fff"/></svg>',
+    art: pick,
+    hero: { kick: `${G[1]} · ${tracks.map(t => t.short).join(' · ')}`, title: `${G[1]}<br>교과서 전 단원`, lead: `${tracks.length}과목 ${n}단원 — 단원마다 칠판 영상, 용어 짝 맞추기, 빈칸 스피드 퀴즈, 문제 풀이`, ph: '단원 찾기 · 예: 분수, 식물, 높임' },
+    tracks,
+    popular: tracks.map(t => t.units[0] && t.units[0].id).filter(Boolean),
+    icons: SCH.ICONS
+  });
+})();
+</script>
+</body>
+</html>
