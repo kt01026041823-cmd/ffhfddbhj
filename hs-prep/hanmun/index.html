@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 한문 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고등 한문 실험실. 육서 상형 지사 회의 형성, 그림이 한자로 변신, 한자 조립 공방, 기초 한자 짝 찾기, 한문 어순 퍼즐, 고사성어 상황판, 오언절구 기승전결과 압운. 칠판 영상, 직접 해보기, 문제 풀기, 용어 단어장.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">한문 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'hanmun', name: '고등 한문 실험실', brand: '#5B4A8A',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="serif">漢</text></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <rect x="60" y="40" width="150" height="230" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="6"/>
+    <text x="135" y="125" text-anchor="middle" font-size="70" fill="#5B4A8A" font-family="serif">學</text><text x="135" y="225" text-anchor="middle" font-size="70" fill="#E5462F" font-family="serif">而</text>
+    <circle cx="300" cy="110" r="50" fill="#FFC61A"/><text x="300" y="132" text-anchor="middle" font-size="60" fill="#1b1b1b" font-family="serif">日</text>
+    <text x="300" y="250" text-anchor="middle" font-size="70" fill="#2F7BFF" font-family="serif">明</text></svg>`,
+  hero: { kick: '한문 · 한자와 어휘 · 한문 문장과 문학', title: '그리고 합치고 맞추며<br>배우는 한문', lead: '그림 → 한자 변신 · 한자 조립 공방 · 짝 찾기 · 어순 퍼즐 · 고사성어 · 한시 맞추기', ph: '교구 찾기 · 예: 육서, 고사성어, 한시' },
+  tracks: [
+    { key: 'c1', title: '한자와 어휘', short: '한자', c: 't4', sub: '육서 · 한자 조립 · 기초 한자', units: window.HAN1 },
+    { key: 'c2', title: '한문 문장과 문학', short: '문장', c: 't3', sub: '어순 · 고사성어 · 한시', units: window.HAN2 }
+  ],
+  popular: ['hm-2', 'hm-5', 'hm-1', 'hm-3', 'hm-4', 'hm-6'],
+  icons: {
+    brush: '<path d="M56 10L30 48" stroke-width="7"/><path d="M30 48c-8 2-14 10-14 22 10 0 18-4 20-14z" fill="currentColor" fill-opacity=".4"/>',
+    puzzle: '<rect x="10" y="22" width="26" height="36" rx="4" fill="currentColor" fill-opacity=".25"/><rect x="44" y="22" width="26" height="36" rx="4"/><path d="M36 40h8"/>',
+    cards: '<rect x="12" y="18" width="24" height="34" rx="4" fill="currentColor" fill-opacity=".25"/><rect x="44" y="28" width="24" height="34" rx="4"/>',
+    scroll: '<rect x="18" y="12" width="44" height="56" rx="4" fill="currentColor" fill-opacity=".12"/><path d="M30 24v36M40 24v36M50 24v36"/>',
+    quote: '<path d="M14 30h20v20H14zM46 30h20v20H46z" fill="currentColor" fill-opacity=".2"/><path d="M24 50l-6 12M56 50l-6 12"/>',
+    poem: '<path d="M16 16v48M30 16v48M44 16v48M58 16v48" stroke-dasharray="6 5"/><circle cx="30" cy="64" r="4" fill="currentColor"/><circle cx="58" cy="64" r="4" fill="currentColor"/>'
+  }
+});
+</script>
+</body>
+</html>

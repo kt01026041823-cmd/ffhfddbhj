@@ -342,3 +342,6 @@ details.scr summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:
 .gk-grid100 .cell:hover{background:color-mix(in srgb,var(--brand) 25%,var(--sunk))}
 .gk-grid100 .cell.off{opacity:.18;cursor:default}
 .gk-grid100 .cell.win{background:var(--ok);color:#fff;opacity:1}
+/* 한문: 한자 칩 글꼴 */
+.gk-hz .gk-chip{font-family:"Noto Serif CJK KR","Noto Serif KR","Batang",serif;font-size:16px}
+.gk-hz.big .gk-chip{font-size:20px}

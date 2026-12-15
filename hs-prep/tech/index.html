@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 기술·가정 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고등 기술·가정 실험실. 균형 잡힌 식단 식판 만들기, 필요와 욕구 복리 저축 계산기, 섬유 분류와 세탁 방법, 기어비와 동력 전달, 신재생 에너지 발전 설계, 쌓기나무 정투상도 퍼즐. 칠판 영상, 직접 해보기, 문제 풀기, 용어 단어장.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">기술·가정 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'tech', name: '고등 기술·가정 실험실', brand: '#6E8A1E',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <circle cx="130" cy="150" r="70" fill="#FFC61A"/><circle cx="130" cy="150" r="22" fill="var(--surface)"/>
+    <circle cx="240" cy="190" r="46" fill="#2F7BFF"/><circle cx="240" cy="190" r="14" fill="var(--surface)"/>
+    <rect x="300" y="70" width="110" height="150" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="6"/>
+    <circle cx="330" cy="120" r="14" fill="#E5462F"/><circle cx="375" cy="120" r="14" fill="#3FAF64"/><circle cx="352" cy="172" r="16" fill="#F0A030"/></svg>`,
+  hero: { kick: '기술·가정 · 생활 자립 · 기술 시스템', title: '만들고 설계하며<br>배우는 기술·가정', lead: '식판 만들기 · 복리 저축 · 섬유 탐정 · 기어 작업대 · 에너지 자립 하우스 · 정투상도 퍼즐', ph: '교구 찾기 · 예: 기어비, 식단, 정투상도' },
+  tracks: [
+    { key: 'g1', title: '가정 생활', short: '가정', c: 't3', sub: '식생활 · 경제생활 · 의생활', units: window.TEC1 },
+    { key: 'g2', title: '기술의 세계', short: '기술', c: 't2', sub: '기계 · 에너지 · 제도', units: window.TEC2 }
+  ],
+  popular: ['tg-4', 'tg-1', 'tg-6', 'tg-5', 'tg-2', 'tg-3'],
+  icons: {
+    plate: '<circle cx="40" cy="42" r="28" fill="currentColor" fill-opacity=".15"/><circle cx="32" cy="36" r="8"/><circle cx="50" cy="38" r="6"/><circle cx="42" cy="54" r="7"/>',
+    piggy: '<ellipse cx="40" cy="44" rx="26" ry="20" fill="currentColor" fill-opacity=".15"/><path d="M34 22h12M24 62v6M54 62v6"/><circle cx="54" cy="40" r="2.5" fill="currentColor"/>',
+    shirt: '<path d="M28 14L12 24l6 12 8-4v36h28V32l8 4 6-12-16-10c-2 6-6 8-12 8s-10-2-12-8z" fill="currentColor" fill-opacity=".15"/>',
+    gear: '<circle cx="30" cy="40" r="16" fill="currentColor" fill-opacity=".2"/><circle cx="58" cy="40" r="10"/><path d="M30 18v6M30 56v6M8 40h6M46 40h0"/>',
+    sun: '<circle cx="28" cy="28" r="12" fill="currentColor" fill-opacity=".3"/><path d="M28 6v6M28 44v6M6 28h6M44 28h6"/><path d="M58 70V36M58 36l-10-8M58 36l12-4M58 36l-2 12"/>',
+    cube: '<path d="M40 10L66 24V54L40 68L14 54V24Z" fill="currentColor" fill-opacity=".15"/><path d="M14 24L40 38L66 24M40 38V68"/>'
+  }
+});
+</script>
+</body>
+</html>
