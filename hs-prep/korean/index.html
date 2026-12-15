@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 국어 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 공통국어 국어 실험실. 음운의 변동 발음 기계, 문장 성분과 홑문장 겹문장 블록, 훈민정음 창제 원리 글자 공방, 시의 운율과 심상, 소설의 시점과 갈등, 논증과 논리적 오류 탐정. 칠판 영상, 직접 해보기, 문제 풀기, 용어 단어장.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">국어 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'korean', name: '고등 국어 실험실', brand: '#D2553A',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">가</text></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <rect x="40" y="60" width="170" height="220" rx="14" fill="#2F7BFF" fill-opacity=".9" transform="rotate(-6 125 170)"/>
+    <rect x="200" y="40" width="190" height="240" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="6"/>
+    <text x="295" y="160" text-anchor="middle" font-size="96" font-weight="800" fill="#D2553A" font-family="sans-serif">한</text>
+    <path d="M230 210h130M230 236h100" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>
+    <text x="118" y="190" text-anchor="middle" font-size="70" font-weight="800" fill="#fff" font-family="sans-serif" transform="rotate(-6 125 170)">ㄱ</text>
+    <circle cx="380" cy="70" r="26" fill="#FFC61A"/></svg>`,
+  hero: { kick: '공통국어 · 문법 · 문학 · 독서', title: '눌러 보고 맞춰 보며<br>이해하는 고등 국어', lead: '발음 기계 · 문장 블록 · 글자 공방 · 시점 카메라 · 오류 탐정', ph: '교구 찾기 · 예: 음운, 시점, 오류' },
+  tracks: [
+    { key: 'k1', title: '국어의 짜임', short: '문법', c: 't1', sub: '음운의 변동 · 문장 성분과 짜임 · 한글 창제 원리', units: window.KOR1 },
+    { key: 'k2', title: '문학과 독서', short: '문학', c: 't3', sub: '시의 운율과 심상 · 소설의 시점 · 논증과 오류', units: window.KOR2 }
+  ],
+  popular: ['ko-1', 'ko-3', 'ko-5', 'ko-6', 'ko-2', 'ko-4'],
+  icons: {
+    sound: '<path d="M14 32h10l14-12v40L24 48H14z" fill="currentColor" fill-opacity=".25"/><path d="M50 30q8 10 0 20M58 22q14 18 0 36"/>',
+    blocks: '<rect x="8" y="30" width="18" height="20" rx="3"/><rect x="31" y="30" width="18" height="20" rx="3" fill="currentColor" fill-opacity=".3"/><rect x="54" y="30" width="18" height="20" rx="3"/><path d="M17 58v8h46v-8" stroke-opacity=".5"/>',
+    hangul: '<path d="M14 18h22v22" /><path d="M14 30h22" stroke-opacity=".5"/><path d="M48 16v48M48 40h16"/><circle cx="24" cy="58" r="8" fill="currentColor" fill-opacity=".3"/>',
+    poem: '<path d="M14 22h40M14 34h52M14 46h36M14 58h46" /><circle cx="64" cy="22" r="5" fill="currentColor"/>',
+    eye: '<path d="M8 40q32-30 64 0q-32 30-64 0z" fill="currentColor" fill-opacity=".15"/><circle cx="40" cy="40" r="11"/><circle cx="40" cy="40" r="4" fill="currentColor"/>',
+    detect: '<circle cx="34" cy="34" r="18" fill="currentColor" fill-opacity=".15"/><path d="M47 47l20 20" stroke-width="7"/>'
+  }
+});
+</script>
+</body>
+</html>

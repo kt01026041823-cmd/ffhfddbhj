@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고등 영어 실험실 · 고등 준비 교실</title>
+<meta name="claude:search" content="고1 공통영어 영문법 실험실. 문장의 5형식 조립기, 관계대명사 문장 합치기, 수동태 변신 로봇, 시제 타임라인 현재완료, to부정사와 동명사 분류, 비교급 최상급 동물 레이스. 칠판 영상, 직접 해보기, 문제 풀기, 용어 단어장.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/lab.css">
+</head>
+<body>
+<p style="padding:24px;font:16px sans-serif">영어 실험실을 여는 중…</p>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../shared/course.js"></script>
+<script src="../shared/lab.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="units.js"></script>
+<script>
+Lab.start({
+  key: 'english', name: '고등 영어 실험실', brand: '#6A4BC4',
+  logo: '<svg width="22" height="22" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">Aa</text></svg>',
+  art: `<svg viewBox="0 0 440 320" aria-hidden="true">
+    <rect x="40" y="70" width="120" height="70" rx="14" fill="#FFC61A"/><text x="100" y="117" text-anchor="middle" font-size="34" font-weight="800" fill="#1b1b1b" font-family="sans-serif">I</text>
+    <rect x="175" y="70" width="140" height="70" rx="14" fill="#E5462F"/><text x="245" y="117" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">love</text>
+    <rect x="120" y="170" width="190" height="70" rx="14" fill="#2F7BFF"/><text x="215" y="217" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">English</text>
+    <circle cx="360" cy="230" r="44" fill="var(--surface)" stroke="var(--line)" stroke-width="6"/><text x="360" y="246" text-anchor="middle" font-size="44" font-weight="800" fill="#6A4BC4" font-family="sans-serif">!</text></svg>`,
+  hero: { kick: '공통영어 · 문장 구조 · 동사와 표현', title: '조립하고 바꿔 보며<br>이해하는 고등 영어', lead: '문장 조립기 · 관계대명사 접착제 · 수동태 로봇 · 시제 타임라인 · 비교 레이스', ph: '교구 찾기 · 예: 수동태, 현재완료, 관계대명사' },
+  tracks: [
+    { key: 'e1', title: '문장의 구조', short: '구조', c: 't2', sub: '5형식 · 관계대명사 · 수동태', units: window.ENG1 },
+    { key: 'e2', title: '동사와 표현', short: '표현', c: 't4', sub: '시제 · to부정사와 동명사 · 비교', units: window.ENG2 }
+  ],
+  popular: ['en-4', 'en-1', 'en-3', 'en-2', 'en-5', 'en-6'],
+  icons: {
+    build: '<rect x="8" y="28" width="20" height="24" rx="4" fill="currentColor" fill-opacity=".3"/><rect x="31" y="28" width="20" height="24" rx="4"/><rect x="54" y="28" width="18" height="24" rx="4" fill="currentColor" fill-opacity=".15"/>',
+    glue: '<rect x="8" y="22" width="26" height="36" rx="4"/><rect x="46" y="22" width="26" height="36" rx="4"/><path d="M34 40h12" stroke-width="7"/>',
+    robot: '<rect x="18" y="22" width="44" height="34" rx="8" fill="currentColor" fill-opacity=".15"/><circle cx="31" cy="38" r="4" fill="currentColor"/><circle cx="49" cy="38" r="4" fill="currentColor"/><path d="M40 22v-10M30 66h20"/>',
+    timeline: '<path d="M6 46h68"/><circle cx="20" cy="46" r="5" fill="currentColor"/><path d="M34 46h24" stroke-width="9" stroke-opacity=".4"/><path d="M58 30v32" stroke-dasharray="4 4"/>',
+    pair: '<path d="M14 26h20M14 40h20M14 54h20"/><path d="M46 26h20M46 40h20M46 54h20" stroke-opacity=".5"/>',
+    race: '<path d="M10 24h56M10 40h40M10 56h24" stroke-width="8" stroke-linecap="round"/>'
+  }
+});
+</script>
+</body>
+</html>
