@@ -37,8 +37,13 @@
   }
   const DG = Object.keys(U).map(Number).sort((a, b) => a - b);
   const poolG = g => { let b = null; for (const x of DG) if (x <= g) b = x; return b == null ? DG[0] : b; };
-  const termsOf = g => U[poolG(g)].flatMap(u => u.terms.map(([t, d]) => ({ t, d, u: u.title })));
-  const qsOf = g => U[poolG(g)].flatMap(u => u.qs.map(q => ({ ...q, u: u.title })));
+  /* 단원 강의에서 고른 단원만 연습할 때는 PG.focus 에 그 단원이 들어 있어요 */
+  PG.focus = null;
+  PG.units = g => (DG.length ? U[poolG(g)] : []);
+  PG.unitGrade = g => poolG(g);
+  const unitsFor = (g, k) => (PG.focus && PG.focus[k].length >= (k === 'terms' ? 3 : 1) ? [PG.focus] : U[poolG(g)]);
+  const termsOf = g => unitsFor(g, 'terms').flatMap(u => u.terms.map(([t, d]) => ({ t, d, u: u.title })));
+  const qsOf = g => unitsFor(g, 'qs').flatMap(u => u.qs.map(q => ({ ...q, u: u.title })));
   const allTerms = () => DG.flatMap(g => termsOf(g));
   const others = (it, T, key, n) => { const out = []; for (const x of shuf(T.filter(x => x.u === it.u)).concat(shuf(T)).concat(shuf(allTerms()))) { if (out.length >= n) break; if (x[key] !== it[key] && !out.includes(x[key]) && x.t !== it.t) out.push(x[key]); } return out; };
   const gname = g => (g <= 6 ? '초' + g : g <= 9 ? '중' + (g - 6) : '고' + (g - 9));
@@ -101,7 +106,7 @@
       m: 'important:중요한 different:다른 borrow:빌리다 decide:결정하다 environment:환경 experience:경험 favorite:가장 좋아하는 protect:보호하다 culture:문화 history:역사 believe:믿다 collect:모으다 healthy:건강한 invite:초대하다 journey:여행 language:언어 remember:기억하다 science:과학 solve:해결하다 travel:여행하다 volunteer:자원봉사자 weather:날씨 popular:인기 있는 recycle:재활용하다 opinion:의견 dangerous:위험한 foreign:외국의 prepare:준비하다 explain:설명하다 community:지역 사회 success:성공 effort:노력 advice:조언 decrease:감소하다 increase:증가하다 imagine:상상하다 invent:발명하다 nature:자연 pollution:오염 information:정보',
       h: 'analyze:분석하다 abundant:풍부한 consequence:결과 contribute:기여하다 crucial:매우 중요한 diverse:다양한 emphasize:강조하다 evaluate:평가하다 evidence:증거 inevitable:피할 수 없는 perspective:관점 phenomenon:현상 significant:상당한 sustainable:지속 가능한 tendency:경향 ambiguous:모호한 acquire:습득하다 alternative:대안 anticipate:예상하다 assume:가정하다 comprehensive:포괄적인 conventional:관습적인 deteriorate:악화되다 distinguish:구별하다 enhance:향상시키다 exaggerate:과장하다 hypothesis:가설 implement:시행하다 inherent:내재된 interpret:해석하다 legitimate:정당한 manipulate:조작하다 notion:개념 obstacle:장애물 persuade:설득하다 preserve:보존하다 reluctant:꺼리는 resemble:닮다 substitute:대체하다 vulnerable:취약한'
     };
-    const BK = {}; for (const k in W) BK[k] = W[k].split(/\s(?=[a-z]+:)/).map(x => x.split(':'));
+    const BK = {}; for (const k in W) BK[k] = window.VOCAB ? VOCAB[k].map(r => [r[0], r[2]]) : W[k].split(/\s(?=[a-z]+:)/).map(x => x.split(':'));
     const band = g => (g <= 6 ? BK.e : g <= 9 ? BK.m : BK.h);
     const words = (g, lv) => { const b = band(g); const L = lv <= 2 ? b.filter(x => x[0].length <= 6) : lv <= 4 ? b.filter(x => x[0].length <= 9) : b; return L.length >= 4 ? L : b; };
     pickGame('word', '단어 뜻 맞히기', '🔤', [3, 12], (lv, g) => { const B = band(g), [w, mm] = pick1(words(g, lv)); return { q: `"${w}"의 뜻은?`, ans: mm, mode: 'pick', opts: mc(mm, shuf(B.filter(x => x[1] !== mm).map(x => x[1])).slice(0, lv <= 1 ? 2 : 3)), vis: el => card(el, `<span lang="en">${w}</span>`) }; }, '영어 단어를 보고 뜻 고르기');

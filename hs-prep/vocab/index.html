@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>영단어 학습지 · 고등 준비 교실</title>
+<meta name="claude:search" content="영단어 학습지. 초등 200·중등 300·고등 400단어를 Day별 20개로 나눔. 단어장(듣기·가리기), 플래시카드 간격 반복(1·2·4·7·15일 복습), Day 테스트(뜻 고르기·철자 쓰기·빈칸 채우기), 오답 단어장, 인쇄용 학습지(단어장·뜻 쓰기·철자 쓰기·빈칸·종합, 정답지), 접두사·접미사 외우기 비법.">
+<style>
+:root{--ink:#2B2F45;--muted:#6F7590;--bg:#F4F7FF;--card:#fff;--line:#DDE4F5;--brand:#4C7DFF;--ok:#22A06B;--bad:#E5484D;--hi:#FFD43B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+#app{max-width:880px;margin:0 auto;padding:12px 16px 80px}
+.top{display:flex;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}.sp{flex:1}
+.back{background:none;border:0;color:var(--muted);font-weight:700;text-decoration:none;font-size:14px;padding:6px 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px}
+.hello{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#D9E4FF,#F0F4FF);border-radius:26px;padding:16px 18px;margin-top:6px}
+.hello h1{margin:0;font-size:28px;letter-spacing:-.03em}.hello p{margin:4px 0 0;color:#46507A;font-weight:600}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px;font-weight:800;font-size:17px}.lv button small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.lv button.on{background:var(--c);border-color:var(--c);color:#fff}.lv button.on small{color:#fff;opacity:.85}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.panel button{border:0;border-radius:20px;padding:14px 10px;text-align:left;font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.panel button i{font-style:normal;font-size:26px;display:block}.panel button small{display:block;font-weight:600;opacity:.9;font-size:12px}
+.p1{background:#9B6BFF}.p2{background:#E5675A}.p3{background:#22A06B}
+.how{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:12px 16px;font-size:14px;color:var(--muted);line-height:1.6}
+.how b{color:var(--ink)}
+h2{font-size:19px;margin:22px 0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.day{border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 0 var(--line)}
+.day b{font-size:17px}.day small{color:var(--muted);font-size:12px;font-weight:700}
+.bar{height:8px;background:#EEF1F8;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.stars{color:#FFB300;font-size:13px;letter-spacing:1px}.stars em{color:#E2E6F0;font-style:normal}
+details.roots{background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 16px;margin-top:18px}
+details.roots summary{font-weight:800;cursor:pointer}
+.rt{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:14px;margin-top:10px}.rt b{color:var(--brand)}.rt span{color:var(--muted)}
+/* day */
+.dh{display:flex;align-items:center;gap:12px;margin:8px 0}.dh h1{margin:0;font-size:24px}.dh small{color:var(--muted);font-weight:700}
+.tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto}.tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:800}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tools button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}.tools button.on{background:#FFF4C2;border-color:#F2D15A}
+.wl{background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.wr{display:grid;grid-template-columns:34px minmax(110px,1.1fr) 46px 1.3fr;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #EEF1F8}
+.wr:last-child{border:0}.wr .n{color:var(--muted);font-weight:700;font-size:13px}
+.wr .w{font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}.wr .w button{border:0;background:none;font-size:16px;padding:0}
+.wr .p{font-size:12px;color:var(--muted);font-weight:700}.wr .m{font-weight:600}
+.wr .ph{grid-column:2/-1;font-size:13px;color:var(--muted);margin-top:-6px}.wr .ph i{font-style:normal;color:var(--brand);font-weight:700}
+.wr .k{font-size:11px;font-weight:800;color:#fff;background:var(--ok);border-radius:8px;padding:1px 6px;margin-left:4px}
+.hid{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .2s}.hid.show{filter:none}
+/* card */
+.fc{perspective:1200px;margin:14px auto;max-width:440px}
+.fci{position:relative;height:270px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;text-align:center;padding:20px;box-shadow:0 8px 0 var(--line)}
+.face.b{transform:rotateY(180deg);background:#FFFBEA;border-color:#F2D15A;box-shadow:0 8px 0 #F2D15A}
+.face .big{font-size:40px;font-weight:900;letter-spacing:-.01em}.face small{color:var(--muted);font-weight:700}
+.face .mean{font-size:28px;font-weight:900}.face .phr{margin-top:8px;font-size:16px}.face .phr i{font-style:normal;color:var(--brand);font-weight:800}
+.judge{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:440px;margin:0 auto}
+.judge button{border:0;border-radius:16px;padding:14px 4px;font-weight:800;color:#fff;font-size:16px}
+.j0{background:var(--bad);box-shadow:0 4px 0 #B53236}.j1{background:#FF9F43;box-shadow:0 4px 0 #D97E22}.j2{background:var(--ok);box-shadow:0 4px 0 #17774F}
+.cnt{text-align:center;color:var(--muted);font-weight:700;margin-top:6px}
+/* test */
+.qbox{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px;margin-top:10px}
+.qbox .qt{font-size:13px;font-weight:800;color:var(--brand)}.qbox .qq{font-size:24px;font-weight:900;margin:6px 0 14px;line-height:1.35}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;font-weight:800;font-size:17px;box-shadow:0 3px 0 var(--line)}
+.opts button.yes{background:#E3F7EC;border-color:var(--ok)}.opts button.no{background:#FDECEC;border-color:var(--bad)}
+.inp{display:flex;gap:8px}.inp input{flex:1;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:20px;font-weight:800}
+.fb{margin-top:10px;font-weight:800;min-height:24px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.go{border:0;background:var(--brand);color:#fff;font-weight:800;font-size:17px;border-radius:16px;padding:12px 20px;box-shadow:0 4px 0 #3558C9}
+.go:disabled{opacity:.45}
+.ghost{border:2px solid var(--line);background:#fff;font-weight:800;border-radius:16px;padding:10px 16px}
+.prog{display:flex;gap:3px;margin:8px 0}.prog i{flex:1;height:8px;border-radius:9px;background:#E6EBF7}.prog i.ok{background:var(--ok)}.prog i.no{background:var(--bad)}.prog i.now{background:var(--brand)}
+.res{text-align:center;background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px;margin-top:12px}
+.res h1{margin:6px 0}.res .sc{font-size:44px;font-weight:900;color:var(--brand)}
+.wrongs{text-align:left;margin-top:12px}.wrongs div{padding:6px 0;border-bottom:1px solid #EEF1F8}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+/* print builder */
+.pb{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
+.pb label{font-weight:700;font-size:14px}.pb .opt{display:flex;gap:6px;flex-wrap:wrap}
+.pb .opt button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px}.pb .opt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pb .dsel{display:flex;flex-wrap:wrap;gap:5px}.pb .dsel button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 8px;font-weight:700;font-size:13px}.pb .dsel button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.note{font-size:13px;color:var(--muted)}
+/* worksheet (A4) */
+.sheet{background:#fff;color:#111;width:100%;max-width:794px;margin:16px auto;padding:34px 38px;box-shadow:0 6px 30px rgba(40,60,120,.15);font-family:"Pretendard",system-ui,sans-serif}
+.sheet header{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #111;padding-bottom:8px}
+.sheet h3{margin:0;font-size:22px}.sheet .who{font-size:13px;display:flex;gap:14px}.sheet .who span{border-bottom:1px solid #111;min-width:90px;display:inline-block}
+.sheet .ins{font-size:13px;margin:8px 0 12px;color:#333}
+.sheet ol{columns:2;column-gap:28px;margin:0;padding-left:26px;font-size:14px}
+.sheet ol li{break-inside:avoid;padding:7px 0;border-bottom:1px dotted #bbb;line-height:1.5}
+.sheet ol.one{columns:1}
+.sheet .bl{display:inline-block;min-width:110px;border-bottom:1px solid #111;height:1.1em;vertical-align:bottom}
+.sheet .ti{font-weight:800}.sheet .sm{color:#555;font-size:12px}
+.sheet table{width:100%;border-collapse:collapse;font-size:13.5px}.sheet td,.sheet th{border:1px solid #999;padding:5px 6px;text-align:left}.sheet th{background:#F2F2F2}
+.sheet .tr{color:#BBB;letter-spacing:2px}
+.sheet .key{break-before:page;page-break-before:always;margin-top:26px;padding-top:12px;border-top:2px dashed #999}
+.sheet .key ol{font-size:13px}.sheet .key li{padding:3px 0}
+.sheet .foot{margin-top:12px;font-size:11px;color:#777;text-align:right}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}#app>*:not(.printarea){display:none!important}#app{padding:0;max-width:none}
+  .printarea>*:not(.sheet){display:none!important}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}
+}
+.mascot{flex:none}.mascot.cheer{animation:hop .5s ease 2}@keyframes hop{50%{transform:translateY(-10px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;font-weight:800;padding:12px 20px;border-radius:16px;transition:transform .25s;z-index:9}.toast.show{transform:translateX(-50%)}
+@media(max-width:560px){.panel{grid-template-columns:1fr 1fr 1fr}.panel button{padding:10px 8px;font-size:14px}.wr{grid-template-columns:26px 1fr 1fr}.wr .p{display:none}.opts{grid-template-columns:1fr}.sheet{padding:18px 14px}.sheet h3{font-size:18px}.sheet ol{columns:1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="words.js"></script>
+<script>
+(function () {
+  const V = window.VOCAB, KEY = 'hs-prep-vocab';
+  const S = Object.assign({ lv: 'm', k: {}, best: {}, wr: {}, days: [], learned: 0 }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const app = document.getElementById('app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const GAP = [0, 1, 2, 4, 7, 15];            // 상자 번호별 다음 복습까지 날짜
+  const LVN = Object.fromEntries(V.levels.map(x => [x[0], x]));
+  const words = (lv, d) => V[lv].slice(d * 20, d * 20 + 20).map((w, i) => ({ w: w[0], p: w[1], m: w[2], ph: w[3], pk: w[4], lv, d, i }));
+  const all = () => V.levels.flatMap(([lv]) => V[lv].map((w, i) => ({ w: w[0], p: w[1], m: w[2], ph: w[3], pk: w[4], lv, d: Math.floor(i / 20), i })));
+  const boxOf = w => (S.k[w] ? S.k[w][0] : 0);
+  const due = () => all().filter(x => S.k[x.w] && S.k[x.w][0] < 6 && S.k[x.w][1] <= dayNo());
+  const wrongs = () => all().filter(x => S.wr[x.w]);
+  const mastered = lv => V[lv].filter(w => boxOf(w[0]) >= 4).length;
+  const mark = (w, how) => {          // how: 2 알아요, 1 헷갈려요, 0 몰라요
+    const b = boxOf(w), nb = how === 2 ? Math.min(b + 1, 6) : how === 1 ? Math.max(b, 1) : 1;
+    S.k[w] = [nb, dayNo() + (how === 2 ? GAP[Math.min(nb, 5)] : how === 1 ? 1 : 0)];
+    if (how === 0) S.wr[w] = 1; else if (how === 2 && nb >= 3) delete S.wr[w];
+    const t = new Date(), k = `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`; if (!S.days.includes(k)) S.days.push(k);
+    save();
+  };
+  /* 블랭크: 짝꿍 표현 속 단어를 빈칸으로 */
+  const blankRe = w => new RegExp('\\b(' + w.slice(0, Math.max(3, w.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z\']*)', 'i');
+  const blank = (x, mk) => x.ph.replace(blankRe(x.w), mk || '_____');
+  const blankAns = x => { const m = x.ph.match(blankRe(x.w)); return m ? m[1] : x.w; };
+  const hl = x => esc(x.ph).replace(blankRe(x.w), '<i>$1</i>');
+
+  /* 소리 */
+  let AC; const tone = (f, d, del) => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime + (del || 0), o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} };
+  const ok = () => { tone(660, .12); tone(990, .16, .1); }, bad = () => tone(200, .22);
+  const speak = (list) => { if (!window.speechSynthesis) return; try { speechSynthesis.cancel(); list.forEach(([t, l]) => { const u = new SpeechSynthesisUtterance(t); u.lang = l || 'en-US'; u.rate = l ? 1 : .85; speechSynthesis.speak(u); }); } catch (e) {} };
+  const say = w => speak([[w]]);
+  const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.className = 'toast show'; clearTimeout(e._t); e._t = setTimeout(() => (e.className = 'toast'), 1600); };
+  function mascot(mood, size) {
+    const mouth = mood === 'cheer' ? 'M40 60 Q50 76 60 60 Z' : 'M42 62 Q50 72 58 62';
+    return `<svg class="mascot ${mood || ''}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 C50 6 58 2 64 6 C58 8 54 12 52 16" fill="#3DBE7A"/><ellipse cx="50" cy="56" rx="38" ry="35" fill="#FFB547"/><ellipse cx="50" cy="66" rx="24" ry="18" fill="#FFD48A"/><circle cx="26" cy="58" r="6" fill="#FF8A80" opacity=".55"/><circle cx="74" cy="58" r="6" fill="#FF8A80" opacity=".55"/><circle cx="38" cy="47" r="5" fill="#2B2F45"/><circle cx="62" cy="47" r="5" fill="#2B2F45"/><circle cx="39.5" cy="45.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="45.5" r="1.6" fill="#fff"/><path d="${mouth}" stroke="#2B2F45" stroke-width="3.5" fill="${mood === 'cheer' ? '#E5675A' : 'none'}" stroke-linecap="round"/></svg>`;
+  }
+  const off = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+
+  /* ── 홈 ── */
+  function home() {
+    off();
+    const lv = S.lv, [, nm, col] = LVN[lv], n = V[lv].length / 20, dd = due().length, ww = wrongs().length;
+    const totM = V.levels.reduce((a, [l]) => a + mastered(l), 0);
+    app.innerHTML = `<header class="top"><a class="back" href="../index.html">← 고등 준비 교실</a><span class="sp"></span><a class="back" href="../play/index.html?s=eng">🎮 영어 놀이터</a><span class="chip">🧠 외운 단어 ${totM}</span></header>
+      <section class="hello">${mascot('happy', 84)}<div><h1>영단어 학습지</h1><p>하루 20단어! 듣고 → 가리고 떠올리고 → 테스트하고 → 1·2·4·7·15일 뒤에 다시 보면 오래 기억나요.</p></div></section>
+      <div class="lv">${V.levels.map(([l, nmm, c]) => `<button data-l="${l}" style="--c:${c}" class="${l === lv ? 'on' : ''}">${nmm}<small>${V[l].length}단어 · Day ${V[l].length / 20}개 · 외움 ${mastered(l)}</small></button>`).join('')}</div>
+      <div class="panel"><button class="p1" id="rv"><i>🧠</i>오늘의 복습<small>${dd ? dd + '단어가 기다려요' : '오늘 복습 끝!'}</small></button><button class="p2" id="wb"><i>📕</i>오답 단어장<small>${ww}단어</small></button><button class="p3" id="pr"><i>🖨️</i>학습지 만들기<small>인쇄용 시험지·단어장</small></button></div>
+      <div class="how"><b>몽이의 단어 외우기 4단계</b><br>① <b>단어장</b>: 🔊 듣고 소리 내어 3번 읽기, 짝꿍 표현과 함께!<br>② <b>가리고 떠올리기</b>: "뜻 가리기"를 켜고 뜻을 말해 본 뒤 눌러서 확인<br>③ <b>카드·테스트</b>: 모르는 단어는 다시 나와요<br>④ <b>간격 복습</b>: 알아요를 누를수록 복습 간격이 1→2→4→7→15일로 늘어나요</div>
+      <h2 style="color:${col}">${nm} Day ${1}–${n}</h2>
+      <div class="days">${Array.from({ length: n }, (_, d) => { const W = words(lv, d), mm = W.filter(x => boxOf(x.w) >= 4).length, st = S.best[lv + d] || 0; return `<button class="day" data-d="${d}"><b>Day ${d + 1}</b><small>${V.themes[lv][d]}</small><span class="bar"><i style="width:${mm * 5}%"></i></span><small>외움 ${mm}/20 <span class="stars">${'★'.repeat(st)}<em>${'★'.repeat(3 - st)}</em></span></small></button>`; }).join('')}</div>
+      <details class="roots"><summary>🔑 외우기 비법 — 접두사·접미사 18개 (모르는 단어도 뜻이 보여요)</summary><div class="rt">${V.roots.map(r => `<b>${r[0]}</b><div>${r[1]} <span>— ${r[2]}</span></div>`).join('')}</div></details>`;
+    app.querySelectorAll('.lv button').forEach(b => b.onclick = () => { S.lv = b.dataset.l; save(); home(); });
+    app.querySelectorAll('.day').forEach(b => b.onclick = () => day(lv, +b.dataset.d, 'list'));
+    document.getElementById('rv').onclick = () => { const D = due(); if (!D.length) return toast('오늘 복습할 단어가 없어요! 새 Day를 공부해 봐요'); cards(shuf(D).slice(0, 30), '오늘의 복습', home); };
+    document.getElementById('wb').onclick = wrongBook;
+    document.getElementById('pr').onclick = () => printer({ lv, days: [0] });
+    window.scrollTo(0, 0);
+  }
+
+  /* ── Day ── */
+  function day(lv, d, tab) {
+    off();
+    const W = words(lv, d), [, nm, col] = LVN[lv];
+    app.innerHTML = `<header class="top"><button class="back" id="bk">← 목록</button><span class="sp"></span><span class="chip">외움 ${W.filter(x => boxOf(x.w) >= 4).length}/20</span></header>
+      <div class="dh">${mascot('happy', 56)}<div><h1 style="color:${col}">${nm} Day ${d + 1}</h1><small>${V.themes[lv][d]} · 20단어</small></div></div>
+      <nav class="tabs">${[['list', '📖 단어장'], ['card', '🃏 카드'], ['test', '📝 테스트'], ['print', '🖨️ 학습지']].map(([k, t]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</nav><div id="body"></div>`;
+    document.getElementById('bk').onclick = home;
+    app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => day(lv, d, b.dataset.t));
+    const body = document.getElementById('body');
+    if (tab === 'list') wordList(body, W);
+    if (tab === 'card') cards(W, `${nm} Day ${d + 1}`, () => day(lv, d, 'list'), body);
+    if (tab === 'test') test(body, W, lv + d, () => day(lv, d, 'test'));
+    if (tab === 'print') printer({ lv, days: [d] }, body);
+    window.scrollTo(0, 0);
+  }
+  function wordList(body, W) {
+    let hideW = false, hideM = false;
+    const draw = () => {
+      body.innerHTML = `<div class="tools"><button id="hw" class="${hideW ? 'on' : ''}">🙈 영어 가리기</button><button id="hm" class="${hideM ? 'on' : ''}">🙈 뜻 가리기</button><button id="all">🔊 전체 듣기</button><button id="stop">⏹</button></div>
+        <div class="wl">${W.map((x, i) => `<div class="wr"><span class="n">${i + 1}</span><span class="w"><button data-s="${esc(x.w)}" title="듣기">🔊</button><span class="${hideW ? 'hid' : ''}">${esc(x.w)}</span>${boxOf(x.w) >= 4 ? '<span class="k">외움</span>' : ''}</span><span class="p">${x.p}</span><span class="m ${hideM ? 'hid' : ''}">${esc(x.m)}</span><span class="ph ${hideW ? 'hid' : ''}">${hl(x)} — ${esc(x.pk)}</span></div>`).join('')}</div>
+        <p class="note">💡 가리기를 켠 채로 단어를 보고 뜻을 소리 내어 말한 다음, 흐린 칸을 눌러 확인해요. 틀린 단어는 🃏 카드로!</p>`;
+      body.querySelector('#hw').onclick = () => { hideW = !hideW; draw(); };
+      body.querySelector('#hm').onclick = () => { hideM = !hideM; draw(); };
+      body.querySelector('#all').onclick = () => speak(W.flatMap(x => [[x.w], [x.m, 'ko-KR']]));
+      body.querySelector('#stop').onclick = off;
+      body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => say(b.dataset.s));
+      body.querySelectorAll('.hid').forEach(e => e.onclick = () => e.classList.toggle('show'));
+    };
+    draw();
+  }
+
+  /* ── 플래시카드 (간격 반복) ── */
+  function cards(list, title, back, body) {
+    off();
+    let q = list.slice(), idx = 0, seen = 0, know = 0;
+    const host = body || app;
+    if (!body) app.innerHTML = `<header class="top"><button class="back" id="bk">← 돌아가기</button><span class="sp"></span><span class="chip">${esc(title)}</span></header><div id="cb"></div>`;
+    if (!body) document.getElementById('bk').onclick = back;
+    const box = body || document.getElementById('cb');
+    const draw = () => {
+      if (!q.length) { box.innerHTML = `<div class="res">${mascot('cheer', 100)}<h1>카드 다 외웠어요! 🎉</h1><p>${list.length}단어 중 바로 안 단어 ${know}개. 오늘 본 단어는 간격을 두고 다시 나와요.</p><div class="row"><button class="go" id="again">한 번 더</button><button class="ghost" id="bb">돌아가기</button></div></div>`; ok(); box.querySelector('#again').onclick = () => cards(list, title, back, body); box.querySelector('#bb').onclick = back; return; }
+      const x = q[0];
+      box.innerHTML = `<div class="cnt">남은 카드 ${q.length} · 본 카드 ${seen}</div>
+        <div class="fc" id="fc"><div class="fci"><div class="face"><div><small>${x.p} · 탭해서 뒤집기</small><div class="big">${esc(x.w)}</div><small>상자 ${boxOf(x.w)} 🔊</small></div></div>
+        <div class="face b"><div><div class="mean">${esc(x.m)}</div><div class="phr">${hl(x)}<br><small>${esc(x.pk)}</small></div></div></div></div></div>
+        <div class="judge"><button class="j0" data-h="0">몰라요 😵</button><button class="j1" data-h="1">헷갈려요 🤔</button><button class="j2" data-h="2">알아요 😎</button></div>
+        <p class="note" style="text-align:center">뒤집기 전에 뜻을 먼저 떠올려 봐요. "몰라요"는 이번 판에 다시 나와요.</p>`;
+      const fc = box.querySelector('#fc'); fc.onclick = () => { fc.classList.toggle('flip'); if (fc.classList.contains('flip')) speak([[x.w], [x.m, 'ko-KR']]); };
+      say(x.w);
+      box.querySelectorAll('.judge button').forEach(b => b.onclick = () => {
+        const h = +b.dataset.h; mark(x.w, h); seen++; q.shift();
+        if (h === 2) { know++; ok(); } else { bad(); q.splice(Math.min(q.length, h === 0 ? 3 : 6), 0, x); }
+        draw();
+      });
+    };
+    draw();
+    host && window.scrollTo(0, 0);
+  }
+
+  /* ── 테스트 ── */
+  function test(body, W, bestKey, again) {
+    const Q = shuf(W).map((x, i) => ({ x, t: ['mean', 'word', 'spell', 'blank'][i % 4] })), res = [];
+    let i = 0;
+    const pool = all();
+    const others = (x, k) => shuf(W.filter(y => y.w !== x.w).concat(shuf(pool).slice(0, 30)).filter(y => y.w !== x.w && y[k] !== x[k])).map(y => y[k]).filter((v, j, a) => a.indexOf(v) === j).slice(0, 3);
+    const next = () => {
+      if (i >= Q.length) return finish();
+      const { x, t } = Q[i];
+      const label = { mean: '뜻 고르기', word: '단어 고르기', spell: '철자 쓰기', blank: '빈칸 채우기' }[t];
+      const qq = t === 'mean' ? esc(x.w) : t === 'word' ? esc(x.m) : t === 'spell' ? `${esc(x.m)} <small style="font-size:15px;color:#6F7590">(${x.w[0]}로 시작, ${x.w.length}글자)</small>` : `${esc(blank(x))}<br><small style="font-size:15px;color:#6F7590">${esc(x.pk)}</small>`;
+      body.innerHTML = `<div class="prog">${Q.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'now' : ''}"></i>`).join('')}</div>
+        <div class="qbox"><div class="qt">${i + 1} / ${Q.length} · ${label}</div><div class="qq">${qq}</div><div id="ans"></div><div class="fb" id="fb"></div></div>`;
+      const A = body.querySelector('#ans'), fb = body.querySelector('#fb');
+      const after = (good, shown) => {
+        res[i] = good; if (good) { ok(); fb.className = 'fb ok'; fb.innerHTML = '정답! ' + shown; mark(x.w, 2); } else { bad(); fb.className = 'fb bad'; fb.innerHTML = '정답은 ' + shown; mark(x.w, 0); }
+        say(x.w); i++; setTimeout(next, good ? 1100 : 2300);
+      };
+      const full = `<b>${esc(x.w)}</b> = ${esc(x.m)}`;
+      if (t === 'mean' || t === 'word') {
+        const k = t === 'mean' ? 'm' : 'w', opts = shuf([x[k]].concat(others(x, k)));
+        A.innerHTML = `<div class="opts">${opts.map(o => `<button>${esc(o)}</button>`).join('')}</div>`;
+        if (t === 'mean') say(x.w);
+        A.querySelectorAll('button').forEach((b, j) => b.onclick = () => { if (A.dataset.d) return; A.dataset.d = 1; const g = opts[j] === x[k]; b.classList.add(g ? 'yes' : 'no'); if (!g) A.querySelectorAll('button').forEach((c, jj) => opts[jj] === x[k] && c.classList.add('yes')); after(g, full); });
+      } else {
+        const target = t === 'spell' ? x.w : blankAns(x);
+        A.innerHTML = `<div class="inp"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 입력"><button class="go" id="okb">확인</button></div>`;
+        const inp = A.querySelector('#in'); inp.focus();
+        const sub = () => { if (A.dataset.d || !inp.value.trim()) return; A.dataset.d = 1; after(inp.value.trim().toLowerCase() === target.toLowerCase(), t === 'blank' ? `<b>${esc(target)}</b> — ${hl(x)}` : full); };
+        A.querySelector('#okb').onclick = sub; inp.onkeydown = e => { if (e.key === 'Enter') sub(); };
+      }
+    };
+    const finish = () => {
+      const sc = res.filter(Boolean).length, st = sc >= 19 ? 3 : sc >= 15 ? 2 : sc >= 10 ? 1 : 0;
+      S.best[bestKey] = Math.max(S.best[bestKey] || 0, st); save();
+      const wr = Q.filter((_, j) => !res[j]).map(q => q.x);
+      body.innerHTML = `<div class="res">${mascot(sc >= 15 ? 'cheer' : 'happy', 100)}<h1>${sc >= 19 ? '완벽해요! 🏆' : sc >= 15 ? '잘했어요! 👏' : '조금만 더! 💪'}</h1><div class="sc">${sc} / ${Q.length}</div><div class="stars" style="font-size:28px">${'★'.repeat(st)}<em>${'★'.repeat(3 - st)}</em></div>
+        ${wr.length ? `<div class="wrongs"><b>틀린 단어 (오답 단어장에 저장됐어요)</b>${wr.map(x => `<div><b>${esc(x.w)}</b> ${x.p} ${esc(x.m)} — <span class="note">${hl(x)}</span></div>`).join('')}</div>` : ''}
+        <div class="row">${wr.length ? '<button class="go" id="wc">틀린 단어 카드로 복습</button>' : ''}<button class="ghost" id="ta">다시 테스트</button></div></div>`;
+      if (sc >= 15) ok();
+      wr.length && (body.querySelector('#wc').onclick = () => cards(wr, '틀린 단어 복습', again));
+      body.querySelector('#ta').onclick = again;
+    };
+    next();
+  }
+
+  /* ── 오답 단어장 ── */
+  function wrongBook() {
+    off();
+    const W = wrongs();
+    app.innerHTML = `<header class="top"><button class="back" id="bk">← 홈</button><span class="sp"></span><span class="chip">📕 ${W.length}단어</span></header>
+      <div class="dh">${mascot('happy', 56)}<div><h1>오답 단어장</h1><small>테스트에서 틀리거나 "몰라요"를 누른 단어 · 카드에서 3번 연속 알면 졸업!</small></div></div>
+      ${W.length ? `<div class="row" style="justify-content:flex-start"><button class="go" id="wc">카드로 복습</button><button class="ghost" id="wp">🖨️ 오답 학습지</button></div><div id="wl" style="margin-top:10px"></div>` : '<div class="res"><h1>오답이 없어요! 🎉</h1><p>테스트를 풀면 틀린 단어가 여기에 모여요.</p></div>'}`;
+    document.getElementById('bk').onclick = home;
+    if (!W.length) return;
+    wordList(document.getElementById('wl'), W);
+    document.getElementById('wc').onclick = () => cards(shuf(W), '오답 단어장', wrongBook);
+    document.getElementById('wp').onclick = () => printer({ list: W, title: '오답 단어' });
+  }
+
+  /* ── 인쇄용 학습지 ── */
+  const TYPES = [['study', '📖 단어장'], ['mean', '뜻 쓰기'], ['spell', '철자 쓰기'], ['blank', '빈칸 채우기'], ['mix', '🧩 종합 시험']];
+  function printer(o, body) {
+    off();
+    const P = Object.assign({ lv: S.lv, days: [0], type: 'mix', shuffle: true, key: true, hint: true }, S.print || {}, o);
+    if (!body) {
+      app.innerHTML = `<header class="top"><button class="back" id="bk">← 홈</button><span class="sp"></span><span class="chip">🖨️ 학습지 만들기</span></header><div id="pbody"></div>`;
+      document.getElementById('bk').onclick = o.list ? wrongBook : home; body = document.getElementById('pbody');
+    }
+    const draw = () => {
+      S.print = { type: P.type, shuffle: P.shuffle, key: P.key, hint: P.hint }; save();
+      const list = P.list || P.days.slice().sort((a, b) => a - b).flatMap(d => words(P.lv, d));
+      body.innerHTML = `<div class="pb">
+        ${P.list ? `<div><label>대상</label> <b>${esc(P.title)} ${list.length}개</b></div>` : `<div><label>단계</label><div class="opt">${V.levels.map(([l, n]) => `<button data-lv="${l}" class="${P.lv === l ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+        <div><label>Day 고르기 (여러 개 가능)</label><div class="dsel">${Array.from({ length: V[P.lv].length / 20 }, (_, d) => `<button data-d="${d}" class="${P.days.includes(d) ? 'on' : ''}">Day ${d + 1}</button>`).join('')}</div></div>`}
+        <div><label>학습지 종류</label><div class="opt">${TYPES.map(([k, n]) => `<button data-ty="${k}" class="${P.type === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+        <div class="opt"><button data-tg="shuffle" class="${P.shuffle ? 'on' : ''}">순서 섞기</button><button data-tg="hint" class="${P.hint ? 'on' : ''}">첫 글자 힌트</button><button data-tg="key" class="${P.key ? 'on' : ''}">정답지 포함</button></div>
+        <div class="row" style="justify-content:flex-start;margin:0"><button class="go" id="prt">🖨️ 인쇄하기</button><button class="ghost" id="dl">📄 파일로 저장</button><button class="ghost" id="re">🔀 다시 섞기</button></div>
+        <p class="note">인쇄 창이 안 열리면 "파일로 저장"을 눌러 내려받은 뒤 열어서 인쇄하세요. 아래가 미리보기예요(A4).</p></div>
+        <div class="printarea">${sheet(list, P)}</div>`;
+      body.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { P.lv = b.dataset.lv; P.days = [0]; draw(); });
+      body.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = +b.dataset.d; P.days = P.days.includes(d) ? P.days.filter(x => x !== d) : P.days.concat(d); if (!P.days.length) P.days = [d]; draw(); });
+      body.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { P.type = b.dataset.ty; draw(); });
+      body.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { P[b.dataset.tg] = !P[b.dataset.tg]; draw(); });
+      body.querySelector('#prt').onclick = () => { try { window.print(); } catch (e) { toast('인쇄를 열 수 없어요. 파일로 저장해 주세요'); } };
+      body.querySelector('#re').onclick = draw;
+      body.querySelector('#dl').onclick = () => {
+        const css = [...document.styleSheets[0].cssRules].map(r => r.cssText).filter(t => /^(\.sheet|@page)/.test(t)).join('\n');
+        const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>영단어 학습지</title><style>body{margin:0;font-family:system-ui,sans-serif}${css}@media print{.sheet{box-shadow:none;margin:0;padding:0}}</style></head><body>${body.querySelector('.sheet').outerHTML}</body></html>`;
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = '영단어-학습지.html'; document.body.appendChild(a); a.click(); a.remove(); toast('학습지 파일을 저장했어요');
+      };
+    };
+    draw();
+  }
+  function sheet(list0, P) {
+    const list = P.shuffle && P.type !== 'study' ? shuf(list0) : list0.slice();
+    const title = P.list ? P.title : `${LVN[P.lv][1]} Day ${P.days.slice().sort((a, b) => a - b).map(d => d + 1).join(', ')}`;
+    const hint = x => (P.hint ? `<span class="sm">(${x.w[0]}…, ${x.w.length}글자)</span>` : '');
+    let items, ins, keyItems, cls = '';
+    if (P.type === 'study') {
+      return `<div class="sheet"><header><h3>📖 영단어 단어장 — ${esc(title)}</h3><div class="who">이름 <span></span></div></header>
+        <p class="ins">소리 내어 읽으며 오른쪽 칸에 단어를 2번씩 따라 써 보세요. 다 외우면 단어를 가리고 뜻만 보고 말해 봐요.</p>
+        <table><tr><th>#</th><th>단어</th><th>품사</th><th>뜻</th><th>짝꿍 표현</th><th style="width:28%">따라 쓰기</th></tr>${list.map((x, i) => `<tr><td>${i + 1}</td><td class="ti">${esc(x.w)}</td><td>${x.p}</td><td>${esc(x.m)}</td><td>${esc(x.ph)}<br><span class="sm">${esc(x.pk)}</span></td><td class="tr">${esc(x.w)}</td></tr>`).join('')}</table>
+        <div class="foot">고등 준비 교실 · 영단어 학습지</div></div>`;
+    }
+    const kind = (x, i) => (P.type === 'mix' ? ['mean', 'spell', 'blank'][i % 3] : P.type);
+    items = list.map((x, i) => { const k = kind(x, i); return k === 'mean' ? `<span class="ti">${esc(x.w)}</span> <span class="sm">${x.p}</span> → <span class="bl"></span>` : k === 'spell' ? `${esc(x.m)} ${hint(x)} → <span class="bl"></span>` : `${esc(blank(x, '@@')).replace('@@', '<span class="bl" style="min-width:80px"></span>')} <span class="sm">${esc(x.pk)}</span>`; });
+    keyItems = list.map((x, i) => { const k = kind(x, i); return k === 'mean' ? `${esc(x.w)} = ${esc(x.m)}` : k === 'spell' ? `${esc(x.w)}` : `${esc(blankAns(x))}`; });
+    ins = { mean: '영어 단어의 뜻을 우리말로 쓰세요.', spell: '우리말 뜻에 맞는 영어 단어를 쓰세요.', blank: '빈칸에 알맞은 단어를 쓰세요. (모양이 바뀔 수 있어요)', mix: '1·4·7…번은 뜻 쓰기, 2·5·8…번은 철자 쓰기, 3·6·9…번은 빈칸 채우기예요.' }[P.type];
+    return `<div class="sheet"><header><h3>📝 영단어 시험지 — ${esc(title)}</h3><div class="who">이름 <span></span> 날짜 <span></span> 점수 <span style="min-width:60px"></span>/${list.length}</div></header>
+      <p class="ins">${ins}</p><ol class="${cls}">${items.map(t => `<li>${t}</li>`).join('')}</ol>
+      ${P.key ? `<div class="key"><h3 style="font-size:16px;margin:0 0 6px">✅ 정답 — ${esc(title)}</h3><ol>${keyItems.map(t => `<li>${t}</li>`).join('')}</ol></div>` : ''}
+      <div class="foot">고등 준비 교실 · 영단어 학습지</div></div>`;
+  }
+
+  home();
+  window.__V = { S, home, day };
+})();
+</script>
+</body>
+</html>
